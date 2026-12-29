@@ -89,12 +89,36 @@ const unsplash = (id: string, credit: string): Photo => ({
 export const garmentPhotos: Record<string, Photo[]> = {
   "Navy Suit": [{ src: "/images/hero-lounge.jpg" }, { src: "/images/hero-studio.jpg" }],
   "Charcoal Suit": [{ src: "/images/hero-office.jpg" }],
-  "Camel Suit": [unsplash("1633193020624-67cd4dc6efcf", "Huzaifa Waheed")],
-  "White Shirt": [unsplash("1569128782402-d1ec3d0c1b1b", "Yogendra Singh")],
-  "Sky Blue Shirt": [unsplash("1624835567150-0c530a20d8cc", "Mohamad Khosravi")],
-  "Blush Pink Shirt": [unsplash("1588211500239-39d78ed7b505", "Marcos Paulo Prado")],
-  "Maroon Shirt": [unsplash("1566847816482-6fff3cc40bf1", "Emil Widlund")],
-  "Mustard Shirt": [unsplash("1621973161486-23c49842330a", "Troy Spoelma")],
-  "Black Belt": [unsplash("1667284152843-024e91829ad3", "Vetrivel Viswanathar")],
+  "Camel Suit": [
+    unsplash("1633193020624-67cd4dc6efcf", "Huzaifa Waheed"),
+    unsplash("1673290932290-eb471c2b2b56", "Jeppe Mønster"),
+  ],
+  "White Shirt": [
+    unsplash("1569128782402-d1ec3d0c1b1b", "Yogendra Singh"),
+    unsplash("1567721571968-266680c30815", "Lumin"),
+  ],
+  "Sky Blue Shirt": [
+    unsplash("1624835567150-0c530a20d8cc", "Mohamad Khosravi"),
+    unsplash("1623975561175-6240c8a4ac39", "Mohamad Khosravi"),
+    unsplash("1576533247967-79124db83e48", "Peter F. Wolf"),
+  ],
+  "Blush Pink Shirt": [
+    unsplash("1647964413869-f75692052aff", "Dineshkumar M"),
+    unsplash("1641288883869-c463bc6c2a58", "Alex Suprun"),
+    unsplash("1760549562671-41d1fd0a07c3", "Bien'arts"),
+  ],
+  "Maroon Shirt": [
+    unsplash("1566847816482-6fff3cc40bf1", "Emil Widlund"),
+    unsplash("1793450198341-d2651cf4e5f0", "aljannatrakin"),
+    unsplash("1793450198328-2731a3ff8026", "aljannatrakin"),
+  ],
+  "Mustard Shirt": [
+    unsplash("1621973161486-23c49842330a", "Troy Spoelma"),
+    unsplash("1633965389685-46bf705e23da", "Neer Hasan"),
+  ],
+  "Black Belt": [
+    unsplash("1667284152843-024e91829ad3", "Vetrivel Viswanathar"),
+    unsplash("1580053852056-f3992ab1e5e5", "Robert Laursoo"),
+  ],
   "Brown Belt": [unsplash("1624222247344-550fb60583dc", "L S")],
 };
