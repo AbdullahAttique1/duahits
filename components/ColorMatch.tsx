@@ -5,16 +5,10 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { garments, tones, verdictLabel, type ToneId, type Verdict } from "@/lib/color-tone";
+import { colours, garments, tones, verdictLabel, type ToneId, type Verdict } from "@/lib/color-tone";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Dua Fits photos; `colour` picks the rating from lib/color-tone.ts.
-const photos = [
-  { name: "Navy Three-Piece", src: "/images/hero-lounge.jpg", colour: "Navy Suit" },
-  { name: "Charcoal Three-Piece", src: "/images/hero-office.jpg", colour: "Charcoal Suit" },
-  { name: "Navy Two-Piece", src: "/images/hero-studio.jpg", colour: "Navy Suit" },
-];
 const badge: Record<Verdict, string> = {
   great: "bg-ink text-ivory",
   good: "bg-sand text-ink",
@@ -25,10 +19,10 @@ export default function ColorMatch() {
   const root = useRef<HTMLElement>(null);
   const [tone, setTone] = useState<ToneId | null>(null);
 
-  const [picked, setPicked] = useState<number | null>(null);
+  const [picked, setPicked] = useState(0);
 
-  const photo = picked === null ? null : photos[picked];
-  const result = photo && tone ? garments.find((g) => g.name === photo.colour)?.match[tone] : undefined;
+  const colour = colours[picked];
+  const result = tone ? garments.find((g) => g.name === colour.garment)?.match[tone] : undefined;
   const pairWith = tone
     ? garments.filter((g) => g.kind !== "suit" && g.match[tone][0] === "great").map((g) => g.name)
     : [];
@@ -40,7 +34,7 @@ export default function ColorMatch() {
       gsap.from("[data-result]", { y: 30, autoAlpha: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" });
     });
     ScrollTrigger.refresh(); // the page just grew
-  }, { scope: root, dependencies: [tone], revertOnUpdate: true });
+  }, { scope: root, dependencies: [tone, picked], revertOnUpdate: true });
 
   return (
     <section ref={root} id="color-match" aria-labelledby="color-title" className="scroll-mt-24 bg-ink/[0.03] px-4 py-16 sm:px-6 lg:py-24">
@@ -67,32 +61,39 @@ export default function ColorMatch() {
 
         {tone && (
           <>
-            <p className="mt-10 text-center text-sm font-semibold">Now tap a photo to see if it suits you.</p>
-            <ul className="mx-auto mt-4 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4">
-              {photos.map((p, i) => (
-                <li key={p.src} data-result>
-                  <button type="button" onClick={() => setPicked(i)} aria-pressed={picked === i} className="block w-full">
-                    <span className={`relative block aspect-[3/4] overflow-hidden ${picked === i ? "ring-4 ring-ink" : ""}`}>
-                      <Image src={p.src} alt="" fill sizes="(max-width: 768px) 33vw, 256px" className="object-cover object-top" />
-                    </span>
-                    <span className="mt-2 block font-serif text-base sm:text-xl">{p.name}</span>
-                  </button>
-                </li>
+            <p className="mt-10 text-center text-sm font-semibold">Now pick a colour.</p>
+            <div role="group" aria-label="Suit colour" className="mt-4 flex flex-wrap justify-center gap-3">
+              {colours.map((c, i) => (
+                <button key={c.name} type="button" onClick={() => setPicked(i)} aria-pressed={picked === i}
+                  className={`flex items-center gap-2 border px-4 py-2 text-sm font-semibold ${picked === i ? "border-ink bg-ivory" : "border-ink/20"}`}>
+                  <span className="size-5 rounded-full" style={{ backgroundColor: c.hex }} />
+                  {c.name}
+                </button>
               ))}
-            </ul>
+            </div>
 
             <div aria-live="polite">
-              {photo && result && (
-                <div className="mx-auto mt-6 max-w-3xl bg-ivory p-6 text-center">
+              {result && (
+                <div className="mt-6 text-center">
                   <span className={`inline-block px-3 py-1 text-xs font-semibold uppercase tracking-widest ${badge[result[0]]}`}>
                     {verdictLabel[result[0]]}
                   </span>
-                  <h3 className="mt-3 font-serif text-2xl">{photo.name}</h3>
-                  <p className="mt-1 text-sm">{result[1]}</p>
-                  <p className="mt-3 text-sm text-charcoal/80">Wear it with: {pairWith.join(", ")}.</p>
+                  <p className="mt-2 text-sm">{result[1]}</p>
+                  <p className="mt-1 text-sm text-charcoal/80">Wear it with: {pairWith.join(", ")}.</p>
                 </div>
               )}
             </div>
+
+            <ul className="mt-6 flex justify-center gap-3 sm:gap-4">
+              {colour.photos.map((p) => (
+                <li key={p.src} data-result className="w-1/2 max-w-64">
+                  <span className="relative block aspect-[3/4] overflow-hidden">
+                    <Image src={p.src} alt={p.name} fill sizes="(max-width: 640px) 50vw, 256px" className="object-cover object-top" />
+                  </span>
+                  <span className="mt-2 block text-center font-serif text-base sm:text-xl">{p.name}</span>
+                </li>
+              ))}
+            </ul>
 
             <p className="mt-6 text-center text-xs text-charcoal/70">
               A style guide, not a rule. Lighting and undertone change how a colour looks, so wear what you like.

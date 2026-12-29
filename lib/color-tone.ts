@@ -75,3 +75,17 @@ export const garments: Garment[] = [
     tan: ["good", "Match it to brown shoes."],
     deep: ["good", "A lighter tan shade stands out more."] } },
 ];
+
+/**
+ * Colour buttons and their photos. To add a colour, put photos in /public/images
+ * and add an entry here. `garment` must match a name in `garments` above.
+ */
+export const colours = [
+  { name: "Navy", hex: "#1f2a44", garment: "Navy Suit", photos: [
+    { name: "Navy Three-Piece", src: "/images/hero-lounge.jpg" },
+    { name: "Navy Two-Piece", src: "/images/hero-studio.jpg" },
+  ] },
+  { name: "Charcoal", hex: "#36373a", garment: "Charcoal Suit", photos: [
+    { name: "Charcoal Three-Piece", src: "/images/hero-office.jpg" },
+  ] },
+];
