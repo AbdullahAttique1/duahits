@@ -10,7 +10,7 @@ import { placeholder } from "@/lib/placeholder-images";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const categories = [
-  { slug: "trousers", name: "Trousers", image: placeholder.knit, order: "lg:order-1" },
+  { slug: "belts", name: "Belts", image: placeholder.belt, order: "lg:order-1" },
   { slug: "shirts", name: "Shirts", image: placeholder.shirt, order: "lg:order-2" },
   { slug: "blazers", name: "Blazers", image: placeholder.party, order: "lg:order-4" },
   { slug: "suits", name: "Suits", image: placeholder.suit, order: "lg:order-5" },

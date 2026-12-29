@@ -11,7 +11,7 @@ gsap.registerPlugin(useGSAP);
 const links = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "#shop" },
-  { label: "Trousers", href: "#trousers" },
+  { label: "Belts", href: "#belts" },
   { label: "Blazers", href: "#blazers" },
   { label: "About", href: "#about" },
 ];

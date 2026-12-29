@@ -21,7 +21,7 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
   const [atEnd, setAtEnd] = useState(false);
 
   // Scroll reveal: heading, then each card wipes up while its photo settles.
-  const { contextSafe } = useGSAP(() => {
+  useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline({
@@ -55,12 +55,13 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
     el.addEventListener("scroll", update, { passive: true });
     update();
     return () => {
+      gsap.killTweensOf(el);
       resize.disconnect();
       el.removeEventListener("scroll", update);
     };
   }, { scope: root });
 
-  const scroll = contextSafe((direction: number) => {
+  const scroll = (direction: number) => {
     const el = track.current;
     if (!el || el.children.length < 2) return;
     const [first, second] = Array.from(el.children) as HTMLElement[];
@@ -79,7 +80,7 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
       overwrite: true,
       onComplete: restoreSnap,
     });
-  });
+  };
 
   return (
     <div ref={root}>

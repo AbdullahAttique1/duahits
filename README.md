@@ -15,7 +15,7 @@ Run `db/schema.sql` in the Neon SQL Editor, then `db/seed.sql` if you want sampl
 New arrivals lists products where `is_new` is true. Without a database it shows built-in samples.
 
 ## Images
-The photos in `lib/hero-slides.ts`, `lib/placeholder-images.ts` and `db/seed.sql` are temporary links to Moss (moss.co.uk)
+The photos in `lib/placeholder-images.ts` and `db/seed.sql` are temporary links to Moss (moss.co.uk)
 photography. Replace them with your own or licensed photos before launch.
 
 ## Done so far
@@ -32,3 +32,6 @@ Search, wishlist, account and bag buttons are visual only for now.
 - Fill in the FAQ answers (`components/Faq.tsx`), contact details and social links (`components/Footer.tsx`).
 - Confirm the "Free delivery across Pakistan" message and the payment methods.
 - Search, wishlist, account, bag and newsletter are not connected yet.
+
+## Hero photos
+`public/images/hero-*.jpg`. Confirm you have permission to use each one before launch.

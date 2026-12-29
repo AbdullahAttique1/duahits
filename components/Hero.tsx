@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -61,33 +62,43 @@ export default function Hero() {
 
   return (
     <section ref={root} aria-roledescription="carousel" aria-label="Featured collections"
-      className="relative h-[calc(100svh-2.5rem)] min-h-[36rem] overflow-hidden bg-charcoal text-ivory">
+      style={{ backgroundColor: slide.background }}
+      className={`relative h-[calc(100svh-2.5rem)] min-h-[36rem] overflow-hidden transition-colors duration-1000 ${
+        slide.light ? "text-ink" : "text-ivory"
+      }`}>
       <div data-media className="absolute inset-0">
         {heroSlides.map((s, i) => (
-          <picture key={s.desktop} data-slide={i}
+          <div key={s.image} data-slide={i} style={{ backgroundColor: s.background }}
             className={`absolute inset-0 transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}>
-            <source media="(max-width: 767px)" srcSet={s.mobile} />
-            <img src={s.desktop} alt="" fetchPriority={i === 0 ? "high" : "low"}
-              className="h-full w-full object-cover object-top" />
-          </picture>
+            {/* Full screen on phones, right half on larger screens. */}
+            <div className="absolute inset-x-0 top-20 bottom-0 overflow-hidden md:top-[5.5rem] md:left-[48%]">
+              <Image src={s.image} alt="" fill preload={i === 0} sizes="(max-width: 767px) 100vw, 52vw"
+                className="object-cover object-top" />
+              <div className="absolute inset-x-0 top-0 h-12"
+                style={{ background: `linear-gradient(to bottom, ${s.background}, transparent)` }} />
+              <div className="absolute inset-y-0 left-0 hidden w-32 md:block"
+                style={{ background: `linear-gradient(to right, ${s.background}, transparent)` }} />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 h-3/4 md:hidden"
+              style={{ background: `linear-gradient(to top, ${s.background} 52%, transparent)` }} />
+          </div>
         ))}
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-ink/10 md:bg-gradient-to-r md:from-ink/80 md:via-ink/40 md:to-transparent" />
 
       <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-24 md:justify-center md:pb-0">
         <div key={active}>
-          <p data-fade className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-sand">{slide.eyebrow}</p>
-          <h1 className="font-serif text-5xl leading-none font-medium sm:text-7xl lg:text-8xl">
+          <p data-fade className={`mb-4 text-xs font-semibold uppercase tracking-[0.3em] ${slide.light ? "text-charcoal" : "text-sand"}`}>{slide.eyebrow}</p>
+          <h1 className="font-serif text-5xl leading-none font-medium lg:text-7xl">
             {slide.title.map((line) => (
               <span key={line} className="block overflow-hidden pb-2">
                 <span data-line className="block">{line} </span>
               </span>
             ))}
           </h1>
-          <p data-fade className="mt-4 max-w-md text-base text-ivory/85">{slide.text}</p>
+          <p data-fade className="mt-4 max-w-md text-base opacity-85">{slide.text}</p>
           <div data-fade className="mt-8">
             <a href={slide.href}
-              className="group inline-flex items-center gap-4 bg-ink py-2 pr-2 pl-6 text-xs font-semibold uppercase tracking-[0.16em] ring-1 ring-ivory/25 transition-colors hover:bg-ivory hover:text-ink">
+              className="group inline-flex items-center gap-4 bg-ink py-2 pr-2 pl-6 text-xs font-semibold uppercase tracking-[0.16em] text-ivory ring-1 ring-ivory/25 transition-colors hover:bg-charcoal">
               {slide.cta}
               <span className="grid size-9 place-items-center bg-sand text-ink transition-transform group-hover:rotate-45">
                 <ArrowUpRight />
@@ -99,11 +110,11 @@ export default function Hero() {
 
       <div className="absolute inset-x-0 bottom-6 mx-auto flex max-w-7xl items-center gap-3 px-6">
         {heroSlides.map((s, i) => (
-          <button key={s.desktop} type="button" onClick={() => setActive(i)}
+          <button key={s.image} type="button" onClick={() => setActive(i)}
             aria-label={`Show slide ${i + 1}: ${s.eyebrow}`} aria-current={i === active}
             className="w-12 py-3">
-            <span className="block h-0.5 overflow-hidden bg-ivory/30">
-              <span data-progress={i} className={`block h-full origin-left bg-ivory ${i === active ? "" : "scale-x-0"}`} />
+            <span className="block h-0.5 overflow-hidden bg-current/30">
+              <span data-progress={i} className={`block h-full origin-left bg-current ${i === active ? "" : "scale-x-0"}`} />
             </span>
           </button>
         ))}

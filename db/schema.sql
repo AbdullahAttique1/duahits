@@ -17,6 +17,6 @@ CREATE TABLE IF NOT EXISTS products (
 );
 
 INSERT INTO categories (slug, name) VALUES
-  ('trousers', 'Trousers'), ('shirts', 'Shirts'),
+  ('belts', 'Belts'), ('shirts', 'Shirts'),
   ('blazers', 'Blazers'), ('suits', 'Suits')
 ON CONFLICT (slug) DO NOTHING;

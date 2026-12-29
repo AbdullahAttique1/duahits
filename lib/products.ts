@@ -15,7 +15,7 @@ const sampleProducts: Product[] = [
   { id: 1, name: "Charcoal Two-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
   { id: 2, name: "White Formal Shirt", category: "Shirts", price: 3200, image: placeholder.shirt },
   { id: 3, name: "Black Evening Blazer", category: "Blazers", price: 11500, image: placeholder.party },
-  { id: 4, name: "Slim Fit Dress Trousers", category: "Trousers", price: 4500, image: placeholder.knit },
+  { id: 4, name: "Brown Leather Belt", category: "Belts", price: 1800, image: placeholder.belt },
   { id: 5, name: "Ivory Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
   { id: 6, name: "Camel Overcoat Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
 ];
