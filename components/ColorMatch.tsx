@@ -1,15 +1,20 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { garments, tones, verdictLabel, type ToneId, type Verdict } from "@/lib/color-tone";
-import GarmentArt from "./GarmentArt";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const order: Record<Verdict, number> = { great: 0, good: 1, care: 2 };
+// Dua Fits photos; `colour` picks the rating from lib/color-tone.ts.
+const photos = [
+  { name: "Navy Three-Piece", src: "/images/hero-lounge.jpg", colour: "Navy Suit" },
+  { name: "Charcoal Three-Piece", src: "/images/hero-office.jpg", colour: "Charcoal Suit" },
+  { name: "Navy Two-Piece", src: "/images/hero-studio.jpg", colour: "Navy Suit" },
+];
 const badge: Record<Verdict, string> = {
   great: "bg-ink text-ivory",
   good: "bg-sand text-ink",
@@ -20,15 +25,19 @@ export default function ColorMatch() {
   const root = useRef<HTMLElement>(null);
   const [tone, setTone] = useState<ToneId | null>(null);
 
-  const results = tone
-    ? [...garments].sort((a, b) => order[a.match[tone][0]] - order[b.match[tone][0]])
+  const [picked, setPicked] = useState<number | null>(null);
+
+  const photo = picked === null ? null : photos[picked];
+  const result = photo && tone ? garments.find((g) => g.name === photo.colour)?.match[tone] : undefined;
+  const pairWith = tone
+    ? garments.filter((g) => g.kind !== "suit" && g.match[tone][0] === "great").map((g) => g.name)
     : [];
 
   useGSAP(() => {
     if (!tone) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-result]", { y: 30, autoAlpha: 0, duration: 0.6, stagger: 0.06, ease: "power3.out" });
+      gsap.from("[data-result]", { y: 30, autoAlpha: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" });
     });
     ScrollTrigger.refresh(); // the page just grew
   }, { scope: root, dependencies: [tone], revertOnUpdate: true });
@@ -58,21 +67,33 @@ export default function ColorMatch() {
 
         {tone && (
           <>
-            <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-              {results.map((g) => {
-                const [verdict, why] = g.match[tone];
-                return (
-                  <li key={`${tone}-${g.name}`} data-result className="bg-ivory p-4">
-                    <div className="mx-auto aspect-[6/7] max-w-36"><GarmentArt kind={g.kind} hex={g.hex} /></div>
-                    <span className={`mt-3 inline-block px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-widest ${badge[verdict]}`}>
-                      {verdictLabel[verdict]}
+            <p className="mt-10 text-center text-sm font-semibold">Now tap a photo to see if it suits you.</p>
+            <ul className="mx-auto mt-4 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4">
+              {photos.map((p, i) => (
+                <li key={p.src} data-result>
+                  <button type="button" onClick={() => setPicked(i)} aria-pressed={picked === i} className="block w-full">
+                    <span className={`relative block aspect-[3/4] overflow-hidden ${picked === i ? "ring-4 ring-ink" : ""}`}>
+                      <Image src={p.src} alt="" fill sizes="(max-width: 768px) 33vw, 256px" className="object-cover object-top" />
                     </span>
-                    <h3 className="mt-2 font-serif text-xl">{g.name}</h3>
-                    <p className="mt-1 text-xs text-charcoal/80">{why}</p>
-                  </li>
-                );
-              })}
+                    <span className="mt-2 block font-serif text-base sm:text-xl">{p.name}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
+
+            <div aria-live="polite">
+              {photo && result && (
+                <div className="mx-auto mt-6 max-w-3xl bg-ivory p-6 text-center">
+                  <span className={`inline-block px-3 py-1 text-xs font-semibold uppercase tracking-widest ${badge[result[0]]}`}>
+                    {verdictLabel[result[0]]}
+                  </span>
+                  <h3 className="mt-3 font-serif text-2xl">{photo.name}</h3>
+                  <p className="mt-1 text-sm">{result[1]}</p>
+                  <p className="mt-3 text-sm text-charcoal/80">Wear it with: {pairWith.join(", ")}.</p>
+                </div>
+              )}
+            </div>
+
             <p className="mt-6 text-center text-xs text-charcoal/70">
               A style guide, not a rule. Lighting and undertone change how a colour looks, so wear what you like.
             </p>
