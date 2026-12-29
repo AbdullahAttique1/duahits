@@ -11,12 +11,13 @@ npm run dev
 Open http://localhost:3000. To test the database, open /api/health.
 
 ## Database
-Run `db/schema.sql` in the Neon SQL Editor.
+Run `db/schema.sql` in the Neon SQL Editor, then `db/seed.sql` if you want sample products.
+New arrivals lists products where `is_new` is true. Without a database it shows built-in samples.
 
 ## Images
-The hero photos in `lib/hero-slides.ts` are temporary links to Moss (moss.co.uk)
+The photos in `lib/hero-slides.ts`, `lib/placeholder-images.ts` and `db/seed.sql` are temporary links to Moss (moss.co.uk)
 photography. Replace them with your own or licensed photos before launch.
 
 ## Done so far
-Announcement bar, header with mobile menu, animated hero.
+Announcement bar, header with mobile menu, animated hero, shop by category, new arrivals.
 Search, wishlist, account and bag buttons are visual only for now.

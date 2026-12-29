@@ -9,6 +9,12 @@
   --font-sans: "Manrope Variable", system-ui, sans-serif;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background: var(--color-ivory);
   color: var(--color-ink);

@@ -1,0 +1,40 @@
+import { connection } from "next/server";
+import { getSql } from "./db";
+import { placeholder } from "./placeholder-images";
+
+export type Product = {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  image: string;
+};
+
+/** Shown until the database is connected and seeded. Names and prices are made up. */
+const sampleProducts: Product[] = [
+  { id: 1, name: "Charcoal Two-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
+  { id: 2, name: "White Formal Shirt", category: "Shirts", price: 3200, image: placeholder.shirt },
+  { id: 3, name: "Black Evening Blazer", category: "Blazers", price: 11500, image: placeholder.party },
+  { id: 4, name: "Slim Fit Dress Trousers", category: "Trousers", price: 4500, image: placeholder.knit },
+  { id: 5, name: "Ivory Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
+  { id: 6, name: "Camel Overcoat Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
+];
+
+export async function getNewArrivals(): Promise<{ products: Product[]; isSample: boolean }> {
+  await connection(); // read at request time so new stock shows without a rebuild
+  const sample = { products: sampleProducts, isSample: true };
+  if (!process.env.DATABASE_URL) return sample;
+  try {
+    const rows = await getSql()`
+      SELECT p.id, p.name, c.name AS category, p.price_pkr AS price, p.image_url AS image
+      FROM products p
+      JOIN categories c ON c.id = p.category_id
+      WHERE p.is_new
+      ORDER BY p.created_at DESC, p.id
+      LIMIT 8`;
+    return rows.length ? { products: rows as Product[], isSample: false } : sample;
+  } catch (error) {
+    console.error("Could not load new arrivals:", error);
+    return sample;
+  }
+}
