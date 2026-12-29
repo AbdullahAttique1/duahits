@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { colours, garments, tones, verdictLabel, type ToneId, type Verdict } from "@/lib/color-tone";
+import { garmentPhotos, garments, tones, verdictLabel, type ToneId, type Verdict } from "@/lib/color-tone";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -21,8 +21,8 @@ export default function ColorMatch() {
 
   const [picked, setPicked] = useState(0);
 
-  const colour = colours[picked];
-  const result = tone ? garments.find((g) => g.name === colour.garment)?.match[tone] : undefined;
+  const garment = garments[picked];
+  const result = tone ? garment.match[tone] : undefined;
   const pairWith = tone
     ? garments.filter((g) => g.kind !== "suit" && g.match[tone][0] === "great").map((g) => g.name)
     : [];
@@ -62,10 +62,10 @@ export default function ColorMatch() {
         {tone && (
           <>
             <p className="mt-10 text-center text-sm font-semibold">Now pick a colour.</p>
-            <div role="group" aria-label="Suit colour" className="mt-4 flex flex-wrap justify-center gap-3">
-              {colours.map((c, i) => (
+            <div role="group" aria-label="Colour" className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-2 sm:gap-3">
+              {garments.map((c, i) => (
                 <button key={c.name} type="button" onClick={() => setPicked(i)} aria-pressed={picked === i}
-                  className={`flex items-center gap-2 border px-4 py-2 text-sm font-semibold ${picked === i ? "border-ink bg-ivory" : "border-ink/20"}`}>
+                  className={`flex items-center gap-2 border px-3 py-2 text-sm font-semibold ${picked === i ? "border-ink bg-ivory" : "border-ink/20"}`}>
                   <span className="size-5 rounded-full" style={{ backgroundColor: c.hex }} />
                   {c.name}
                 </button>
@@ -78,19 +78,25 @@ export default function ColorMatch() {
                   <span className={`inline-block px-3 py-1 text-xs font-semibold uppercase tracking-widest ${badge[result[0]]}`}>
                     {verdictLabel[result[0]]}
                   </span>
-                  <p className="mt-2 text-sm">{result[1]}</p>
+                  <h3 className="mt-3 font-serif text-2xl">{garment.name}</h3>
+                  <p className="mt-1 text-sm">{result[1]}</p>
                   <p className="mt-1 text-sm text-charcoal/80">Wear it with: {pairWith.join(", ")}.</p>
                 </div>
               )}
             </div>
 
             <ul className="mt-6 flex justify-center gap-3 sm:gap-4">
-              {colour.photos.map((p) => (
+              {garmentPhotos[garment.name].map((p) => (
                 <li key={p.src} data-result className="w-1/2 max-w-64">
-                  <span className="relative block aspect-[3/4] overflow-hidden">
-                    <Image src={p.src} alt={p.name} fill sizes="(max-width: 640px) 50vw, 256px" className="object-cover object-top" />
+                  <span className="relative block aspect-[3/4] overflow-hidden bg-ink/10">
+                    <Image src={p.src} alt={garment.name} fill unoptimized={p.src.startsWith("https")}
+                      sizes="(max-width: 640px) 50vw, 256px" className="object-cover object-top" />
                   </span>
-                  <span className="mt-2 block text-center font-serif text-base sm:text-xl">{p.name}</span>
+                  {p.credit && (
+                    <span className="mt-2 block text-center text-xs text-charcoal/60">
+                      Example photo: {p.credit} / Unsplash
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

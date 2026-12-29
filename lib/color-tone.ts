@@ -76,16 +76,25 @@ export const garments: Garment[] = [
     deep: ["good", "A lighter tan shade stands out more."] } },
 ];
 
-/**
- * Colour buttons and their photos. To add a colour, put photos in /public/images
- * and add an entry here. `garment` must match a name in `garments` above.
- */
-export const colours = [
-  { name: "Navy", hex: "#1f2a44", garment: "Navy Suit", photos: [
-    { name: "Navy Three-Piece", src: "/images/hero-lounge.jpg" },
-    { name: "Navy Two-Piece", src: "/images/hero-studio.jpg" },
-  ] },
-  { name: "Charcoal", hex: "#36373a", garment: "Charcoal Suit", photos: [
-    { name: "Charcoal Three-Piece", src: "/images/hero-office.jpg" },
-  ] },
-];
+type Photo = { src: string; credit?: string };
+
+// Unsplash photos are free to use under the Unsplash License. They are examples,
+// not Dua Fits products: replace them with your own product photos.
+const unsplash = (id: string, credit: string): Photo => ({
+  src: `https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=800&auto=format&fit=crop`,
+  credit,
+});
+
+/** Photos for each colour button, keyed by the names in `garments`. */
+export const garmentPhotos: Record<string, Photo[]> = {
+  "Navy Suit": [{ src: "/images/hero-lounge.jpg" }, { src: "/images/hero-studio.jpg" }],
+  "Charcoal Suit": [{ src: "/images/hero-office.jpg" }],
+  "Camel Suit": [unsplash("1633193020624-67cd4dc6efcf", "Huzaifa Waheed")],
+  "White Shirt": [unsplash("1569128782402-d1ec3d0c1b1b", "Yogendra Singh")],
+  "Sky Blue Shirt": [unsplash("1624835567150-0c530a20d8cc", "Mohamad Khosravi")],
+  "Blush Pink Shirt": [unsplash("1588211500239-39d78ed7b505", "Marcos Paulo Prado")],
+  "Maroon Shirt": [unsplash("1566847816482-6fff3cc40bf1", "Emil Widlund")],
+  "Mustard Shirt": [unsplash("1621973161486-23c49842330a", "Troy Spoelma")],
+  "Black Belt": [unsplash("1667284152843-024e91829ad3", "Vetrivel Viswanathar")],
+  "Brown Belt": [unsplash("1624222247344-550fb60583dc", "L S")],
+};
