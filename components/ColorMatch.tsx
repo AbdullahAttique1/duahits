@@ -49,13 +49,10 @@ export default function ColorMatch() {
                 {tone.suits.map((suit) => (
                   <li key={suit.src} data-result className="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)]">
                     <span className="relative block aspect-[3/4] overflow-hidden bg-ink/10">
-                      <Image src={suit.src} alt={suit.name} fill unoptimized={suit.src.startsWith("https")}
+                      <Image src={suit.src} alt={suit.name} fill unoptimized={suit.src.startsWith("https")} referrerPolicy="no-referrer"
                         sizes="(max-width: 640px) 50vw, 330px" className="object-cover object-top" />
                     </span>
                     <span className="mt-2 block font-serif text-lg sm:text-xl">{suit.name}</span>
-                    {suit.credit && (
-                      <span className="block text-xs text-charcoal/60">Example photo: {suit.credit} / Unsplash</span>
-                    )}
                   </li>
                 ))}
               </ul>
