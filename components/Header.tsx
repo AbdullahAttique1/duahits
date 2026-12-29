@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+
+gsap.registerPlugin(useGSAP);
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Shop", href: "#shop" },
+  { label: "Trousers", href: "#trousers" },
+  { label: "Blazers", href: "#blazers" },
+  { label: "About", href: "#about" },
+];
+
+export default function Header() {
+  const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [stuck, setStuck] = useState(false);
+
+  // Pin the bar once the announcement is scrolled past; hide on the way down.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setStuck(y > 40);
+      setHidden(y > 160 && y > last);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from("[data-bar]", { y: -30, autoAlpha: 0, duration: 0.8, ease: "power3.out" });
+      gsap.from("[data-nav]", { y: -8, autoAlpha: 0, stagger: 0.06, delay: 0.3 });
+    });
+  }, { scope: root });
+
+  useGSAP(() => {
+    if (open) gsap.from("[data-menu] a", { x: -16, autoAlpha: 0, stagger: 0.06 });
+  }, { scope: root, dependencies: [open] });
+
+  return (
+    <header
+      ref={root}
+      className={`inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-300 focus-within:translate-y-0 sm:px-6 sm:pt-4 ${
+        stuck ? "fixed" : "absolute"
+      } ${hidden && !open ? "-translate-y-full" : ""}`}
+    >
+      <div data-bar className="mx-auto max-w-7xl rounded-[2rem] bg-ivory/95 shadow-lg shadow-ink/10 backdrop-blur">
+        <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <button type="button" className="p-1 lg:hidden" onClick={() => setOpen(!open)}
+              aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}>
+              {open ? <CloseIcon /> : <MenuIcon />}
+            </button>
+            <Link href="/" className="font-serif text-2xl font-semibold uppercase tracking-[0.18em] whitespace-nowrap">
+              Dua Fits
+            </Link>
+          </div>
+
+          <nav aria-label="Main" className="hidden gap-8 lg:flex">
+            {links.map((link) => (
+              <Link key={link.label} data-nav href={link.href}
+                className="relative py-2 text-xs font-semibold uppercase tracking-[0.14em] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform hover:after:scale-x-100">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3 sm:gap-5">
+            <button type="button" data-nav aria-label="Search"><SearchIcon /></button>
+            <button type="button" data-nav aria-label="Wishlist" className="hidden sm:block"><HeartIcon /></button>
+            <button type="button" data-nav aria-label="Account" className="hidden sm:block"><UserIcon /></button>
+            <button type="button" data-nav aria-label="Shopping bag"><BagIcon /></button>
+          </div>
+        </div>
+
+        {open && (
+          <nav id="mobile-menu" data-menu aria-label="Mobile" className="flex flex-col px-6 pb-5 lg:hidden">
+            {links.map((link) => (
+              <Link key={link.label} href={link.href} onClick={() => setOpen(false)}
+                className="border-t border-ink/10 py-3 font-serif text-2xl">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
