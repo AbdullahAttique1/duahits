@@ -1,5 +1,6 @@
 import AnnouncementBar from "@/components/AnnouncementBar";
 import BrandStory from "@/components/BrandStory";
+import ColorMatch from "@/components/ColorMatch";
 import CollectionBanner from "@/components/CollectionBanner";
 import FeaturedProduct from "@/components/FeaturedProduct";
 import Faq from "@/components/Faq";
@@ -28,6 +29,7 @@ export default function Home() {
         <Header />
         <main id="main">
           <Hero />
+          <ColorMatch />
           <ShopByCategory />
           <NewArrivals />
           <NewLook />
