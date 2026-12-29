@@ -37,5 +37,5 @@ Search, wishlist, account and bag buttons are visual only for now.
 `public/images/hero-*.jpg`. Confirm you have permission to use each one before launch.
 
 ## Colour match
-Visitors pick a skin tone to see which colours suit it. Ratings and tips are in `lib/color-tone.ts`.
+Visitors pick a skin tone, then tap a photo to see if that colour suits it. Ratings and tips are in `lib/color-tone.ts`.
 The choice is not saved or sent anywhere.
