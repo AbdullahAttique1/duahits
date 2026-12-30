@@ -6,16 +6,16 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isComingSoon, label } from "@/lib/availability";
-import { lookbook } from "@/lib/lookbook";
+import { pexelsProducts } from "@/lib/pexels-products";
 import { placeholder } from "@/lib/placeholder-images";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const categories = [
   { slug: "suits", name: "Suits", image: placeholder.suit },
-  { slug: "shirts", name: "Shirts", image: placeholder.shirt },
-  { slug: "pants", name: "Trousers", image: lookbook.items[2].image },
-  { slug: "belts", name: "Belts", image: placeholder.belt },
+  { slug: "shirts", name: "Shirts", image: pexelsProducts[0].image },
+  { slug: "pants", name: "Trousers", image: pexelsProducts[6].image },
+  { slug: "belts", name: "Belts", image: pexelsProducts[10].image },
   { slug: "blazers", name: "Blazers", image: placeholder.party },
 ];
 

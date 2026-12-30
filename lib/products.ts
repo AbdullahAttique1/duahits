@@ -4,6 +4,7 @@ import { getSql } from "./db";
 import { tones } from "./color-tone";
 import { featuredProduct } from "./featured-product";
 import { lookbook } from "./lookbook";
+import { pexelsProducts } from "./pexels-products";
 import { placeholder } from "./placeholder-images";
 import { slugify } from "./slug";
 
@@ -29,6 +30,7 @@ const sampleProducts: Product[] = [
 
 /** Items shown in other home page sections, so each one has a product page. Sample prices. */
 const extraProducts: Product[] = [
+  ...pexelsProducts,
   { id: 101, name: "Slim Fit Dress Trousers", category: "Trousers", price: 4500, image: lookbook.items[2].image },
   ...tones.flatMap((t) => t.suits).map((s, i) => (
     { id: 102 + i, name: s.name, category: "Suits", price: 16500 + (i % 4) * 2000, image: s.src })),

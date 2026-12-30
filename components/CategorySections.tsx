@@ -13,7 +13,7 @@ export default async function CategorySections() {
             <Link href={`/shop?c=${category}`} className="text-sm underline">View all</Link>
           </div>
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {products.filter((p) => p.category === category).slice(0, 4).map((p) => (
+            {products.filter((p) => p.category === category).slice(0, 8).map((p) => (
               <li key={p.id}>
                 <Link href={`/products/${p.id}`} className="group block">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
