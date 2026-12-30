@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { featuredProduct as product } from "@/lib/featured-product";
 
+import { addToCart } from "@/lib/store";
+
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const price = new Intl.NumberFormat("en-PK");
@@ -36,9 +38,8 @@ export default function FeaturedProduct() {
   }, { scope: root });
 
   const addToBag = contextSafe(() => {
-    setNote(size
-      ? "The shopping bag is not connected yet, so nothing was added."
-      : "Please choose a size first.");
+    if (size) addToCart({ id: 1, name: product.name, price: product.price, image: product.photos[0].src, size: `${size}, ${product.colours[colour].name}`, qty: quantity });
+    setNote(size ? "Added to your bag." : "Please choose a size first.");
     if (!size && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       gsap.fromTo("[data-sizes]", { x: -8 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
     }

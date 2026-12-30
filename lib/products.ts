@@ -38,3 +38,18 @@ export async function getNewArrivals(): Promise<{ products: Product[]; isSample:
     return sample;
   }
 }
+
+export async function getAllProducts(): Promise<Product[]> {
+  await connection();
+  if (!process.env.DATABASE_URL) return sampleProducts;
+  try {
+    const rows = await getSql()`
+      SELECT p.id, p.name, c.name AS category, p.price_pkr AS price, p.image_url AS image
+      FROM products p JOIN categories c ON c.id = p.category_id
+      ORDER BY p.created_at DESC, p.id`;
+    return rows.length ? (rows as Product[]) : sampleProducts;
+  } catch (error) {
+    console.error("Could not load products:", error);
+    return sampleProducts;
+  }
+}

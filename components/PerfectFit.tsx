@@ -40,7 +40,7 @@ export default function PerfectFit() {
         <h2 id="fit-title" data-title className="mb-8 font-serif text-4xl sm:text-5xl">Your perfect-fit blazer</h2>
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <li className="col-span-2 lg:col-span-1">
-            <a href="#blazers" data-frame className="group relative block aspect-[3/4] overflow-hidden bg-charcoal">
+            <a href="/shop?c=Blazers" data-frame className="group relative block aspect-[3/4] overflow-hidden bg-charcoal">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={portraits.formal} alt="" loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />

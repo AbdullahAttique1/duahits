@@ -5,16 +5,17 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+import { useList } from "@/lib/store";
 
 gsap.registerPlugin(useGSAP);
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "#shop" },
-  { label: "Your Colours", href: "#color-match" },
-  { label: "Belts", href: "#belts" },
-  { label: "Blazers", href: "#blazers" },
-  { label: "About", href: "#about" },
+  { label: "Shop", href: "/#shop" },
+  { label: "Your Colours", href: "/#color-match" },
+  { label: "Belts", href: "/shop?c=Belts" },
+  { label: "Blazers", href: "/shop?c=Blazers" },
+  { label: "About", href: "/#about" },
 ];
 
 export default function Header() {
@@ -22,6 +23,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [stuck, setStuck] = useState(false);
+  const count = useList("cart").reduce((n, i) => n + i.qty, 0);
 
   // Pin the bar once the announcement is scrolled past; hide on the way down.
   useEffect(() => {
@@ -85,10 +87,10 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <button type="button" data-nav aria-label="Search"><SearchIcon /></button>
-            <button type="button" data-nav aria-label="Wishlist" className="hidden sm:block"><HeartIcon /></button>
-            <button type="button" data-nav aria-label="Account" className="hidden sm:block"><UserIcon /></button>
-            <button type="button" data-nav aria-label="Shopping bag"><BagIcon /></button>
+            <Link data-nav href="/shop#search" aria-label={"Search"} className=""><SearchIcon /></Link>
+            <Link data-nav href="/wishlist" aria-label={"Wishlist"} className=""><HeartIcon /></Link>
+            <Link data-nav href="/account" aria-label={"Account"} className="hidden sm:block"><UserIcon /></Link>
+            <Link data-nav href="/cart" aria-label={`Shopping bag, ${count} items`} className="relative"><BagIcon />{count > 0 && <span className="absolute -top-2 -right-2 rounded-full bg-ink px-1.5 text-[0.6rem] text-ivory">{count}</span>}</Link>
           </div>
         </div>
 

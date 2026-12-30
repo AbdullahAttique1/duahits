@@ -9,7 +9,7 @@ import FooterBottom from "./FooterBottom";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const columns = [
-  { title: "Shop", links: [["Categories", "#shop"], ["New arrivals", "#new-arrivals"], ["Belts", "#belts"], ["Blazers", "#blazers"]] },
+  { title: "Shop", links: [["Categories", "#shop"], ["New arrivals", "#new-arrivals"], ["Belts", "/shop?c=Belts"], ["Blazers", "/shop?c=Blazers"]] },
   { title: "About", links: [["Our brand", "#about"], ["Features", "#features"], ["Journal", "#journal"], ["FAQ", "#faq"]] },
 ];
 

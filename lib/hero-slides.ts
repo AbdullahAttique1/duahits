@@ -19,7 +19,7 @@ export const heroSlides = [
     title: ["Made for", "the big day."],
     text: "Suits and blazers for weddings, events and everything after.",
     cta: "Explore blazers",
-    href: "#blazers",
+    href: "/shop?c=Blazers",
   },
   {
     image: "/images/hero-studio.jpg",
@@ -29,6 +29,6 @@ export const heroSlides = [
     title: ["Crisp from", "nine to five."],
     text: "Sharp suits, crisp shirts and belts to finish the look.",
     cta: "Shop belts",
-    href: "#belts",
+    href: "/shop?c=Belts",
   },
 ];

@@ -20,3 +20,14 @@ INSERT INTO categories (slug, name) VALUES
   ('belts', 'Belts'), ('shirts', 'Shirts'),
   ('blazers', 'Blazers'), ('suits', 'Suits')
 ON CONFLICT (slug) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id          SERIAL PRIMARY KEY,
+  name        TEXT NOT NULL,
+  phone       TEXT NOT NULL,
+  address     TEXT NOT NULL,
+  payment     TEXT NOT NULL CHECK (payment IN ('cod', 'jazzcash', 'easypaisa')),
+  items       JSONB NOT NULL,
+  total_pkr   INTEGER NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
