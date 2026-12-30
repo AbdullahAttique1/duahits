@@ -103,6 +103,7 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
       <ul ref={track} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {products.map((p) => (
           <li key={p.id} className="group relative w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3rem)/4)]">
+            <Link href={`/products/${p.id}`} className="block">
             <div data-frame className="relative aspect-[3/4] overflow-hidden bg-charcoal">
               <div data-photo className="h-full w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -113,9 +114,10 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
             </div>
             <div data-info>
               <p className="mt-3 text-xs uppercase tracking-widest text-charcoal/60">{p.category}</p>
-              <h3 className="mt-1 font-serif text-xl"><Link href={`/products/${p.id}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
+              <h3 className="mt-1 font-serif text-xl">{p.name}</h3>
               <p className="mt-1 text-sm font-semibold">Rs {price.format(p.price)}</p>
             </div>
+            </Link>
           </li>
         ))}
       </ul>

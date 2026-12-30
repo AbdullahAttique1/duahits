@@ -1,6 +1,8 @@
 "use server";
 
-import { getSql } from "@/lib/db";
+import { findProduct, getCatalog } from "@/lib/products";
+import { slugify } from "@/lib/slug";
+import { ensureSchema, getSql } from "@/lib/db";
 import type { Item } from "@/lib/store";
 
 /** Saves an order. Names and prices come from the database, never from the browser. */
@@ -10,12 +12,14 @@ export async function placeOrder(form: { name: string; phone: string; address: s
     || !cart.length || cart.length > 30 || cart.some((i) => !Number.isInteger(i.qty) || i.qty < 1 || i.qty > 10))
     return { error: "Please check your details and bag." };
   try {
+    await ensureSchema();
     const sql = getSql();
+    const catalog = await getCatalog();
     const items = [];
     for (const i of cart) {
-      const [p] = await sql`SELECT name, price_pkr FROM products WHERE name = ${i.name} ORDER BY (id = ${i.id}) DESC LIMIT 1`;
+      const p = findProduct(catalog, slugify(String(i.name)));
       if (!p) return { error: `${i.name} is not available. Remove it from your bag and try again.` };
-      items.push({ name: p.name as string, price: p.price_pkr as number, size: String(i.size).slice(0, 40), qty: i.qty });
+      items.push({ name: p.name, price: p.price, size: String(i.size).slice(0, 40), qty: i.qty });
     }
     const total = items.reduce((n, i) => n + i.price * i.qty, 0);
     const [order] = await sql`
@@ -25,6 +29,8 @@ export async function placeOrder(form: { name: string; phone: string; address: s
     return { id: order.id as number, total };
   } catch (error) {
     console.error("Could not save order:", error);
-    return { error: "Your order could not be saved. Please try again later." };
+    // The reason is shown only while developing, never on the live site.
+    const reason = process.env.NODE_ENV === "production" ? "" : ` (${error instanceof Error ? error.message : error})`;
+    return { error: `Your order could not be saved. Please try again later.${reason}` };
   }
 }

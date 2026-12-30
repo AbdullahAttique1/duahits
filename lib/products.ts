@@ -18,12 +18,12 @@ export type Product = {
 
 /** Shown until the database is connected and seeded. Names and prices are made up. */
 const sampleProducts: Product[] = [
-  { id: 1, name: "Charcoal Two-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
-  { id: 2, name: "White Formal Shirt", category: "Shirts", price: 3200, image: placeholder.shirt },
-  { id: 3, name: "Black Evening Blazer", category: "Blazers", price: 11500, image: placeholder.party },
-  { id: 4, name: "Brown Leather Belt", category: "Belts", price: 1800, image: placeholder.belt },
-  { id: 5, name: "Ivory Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
-  { id: 6, name: "Camel Overcoat Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
+  { id: 201, name: "Charcoal Two-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
+  { id: 202, name: "White Formal Shirt", category: "Shirts", price: 3200, image: placeholder.shirt },
+  { id: 203, name: "Black Evening Blazer", category: "Blazers", price: 11500, image: placeholder.party },
+  { id: 204, name: "Brown Leather Belt", category: "Belts", price: 1800, image: placeholder.belt },
+  { id: 205, name: "Ivory Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
+  { id: 206, name: "Camel Overcoat Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
 ];
 
 /** Items shown in other home page sections, so each one has a product page. Sample prices. */
@@ -77,4 +77,11 @@ export async function getAllProducts(): Promise<Product[]> {
     console.error("Could not load products:", error);
     return withExtras(sampleProducts);
   }
+}
+
+/** Every item the site shows, so its product page and checkout always work. */
+export async function getCatalog(): Promise<Product[]> {
+  const all = await getAllProducts();
+  const names = new Set(all.map((p) => p.name));
+  return [...all, ...sampleProducts.filter((p) => !names.has(p.name))];
 }

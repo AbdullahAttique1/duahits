@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { photoHref } from "@/lib/photo-links";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -50,19 +52,19 @@ export default function ShippingBanner() {
 
   return (
     <section ref={root} aria-label="Delivery offer" className="relative h-80 overflow-hidden bg-charcoal text-ivory sm:h-96">
-      <div aria-hidden="true" className="absolute inset-0 grid grid-cols-2 md:grid-cols-4">
+      <div className="absolute inset-0 grid grid-cols-2 md:grid-cols-4">
         {images.map((src, i) => (
-          <div key={src} className={`relative overflow-hidden ${i > 1 ? "hidden md:block" : ""}`}>
+          <Link href={photoHref(src)} key={src} aria-label="View product" className={`relative overflow-hidden ${i > 1 ? "hidden md:block" : ""}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img data-image src={src} alt="" loading="lazy"
               className="absolute -top-[10%] h-[120%] w-full object-cover" />
-          </div>
+          </Link>
         ))}
       </div>
-      <div className="absolute inset-0 bg-ink/45" />
+      <div className="pointer-events-none absolute inset-0 bg-ink/45" />
 
       <p className="sr-only">{message}</p>
-      <div aria-hidden="true" className="relative flex h-full items-center">
+      <div aria-hidden="true" className="pointer-events-none relative flex h-full items-center">
         <div data-track className="flex w-max shrink-0">
           {[0, 1].map((half) => (
             <div key={half} className="flex">

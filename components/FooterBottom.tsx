@@ -1,5 +1,5 @@
 /** Sample payment methods: keep only the ones you accept. */
-const payments = ["Visa", "Mastercard", "Cash on delivery"];
+const payments = ["Cash on delivery", "JazzCash", "Easypaisa"];
 
 export default function FooterBottom() {
   return (
@@ -12,7 +12,9 @@ export default function FooterBottom() {
           ))}
         </ul>
       </div>
-      <p className="mt-10 font-serif text-4xl font-semibold uppercase tracking-[0.18em]">Dua Fits</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/logo.png" alt="" className="mx-auto mt-10 h-28 w-auto rounded-2xl" />
+      <p className="mt-4 font-serif text-4xl font-semibold uppercase tracking-[0.18em]">Dua Fits</p>
       <a href="#main" className="mt-4 inline-block text-xs font-semibold uppercase tracking-widest hover:underline">Back to top</a>
       <p className="mt-3 text-xs text-charcoal/60">© 2026 Dua Fits. All rights reserved.</p>
     </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { photoHref } from "@/lib/photo-links";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -37,8 +39,10 @@ export default function Gallery() {
           {photos.map((p) => (
             <li key={p.src} data-shot className={`group overflow-hidden bg-charcoal ${p.place}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt="" loading="lazy"
+              <Link href={photoHref(p.src)} aria-label="View product" className="block h-full">
+                <img src={p.src} alt="" loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </Link>
             </li>
           ))}
         </ul>

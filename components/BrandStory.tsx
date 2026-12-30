@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { photoHref } from "@/lib/photo-links";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -49,10 +51,12 @@ export default function BrandStory() {
     <section ref={root} id="about" aria-labelledby="story-title"
       className="relative flex min-h-[46rem] items-center justify-center overflow-hidden bg-[#3b2d25] px-6 text-center text-ivory lg:min-h-[58rem]">
       {photos.map((p) => (
-        <div key={p.src} data-float={p.speed} aria-hidden="true" className={`absolute ${p.place}`}>
+        <div key={p.src} data-float={p.speed} className={`absolute ${p.place}`}>
           <div data-photo className="aspect-[3/4] overflow-hidden shadow-xl shadow-ink/30">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <Link href={photoHref(p.src)} aria-label="View product" className="block h-full">
+              <img src={p.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+            </Link>
           </div>
         </div>
       ))}

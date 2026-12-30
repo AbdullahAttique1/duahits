@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import { photoHref } from "@/lib/photo-links";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -69,7 +71,7 @@ export default function Hero() {
       <div data-media className="absolute inset-0">
         {heroSlides.map((s, i) => (
           <div key={s.image} data-slide={i} style={{ backgroundColor: s.background }}
-            className={`absolute inset-0 transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}>
+            className={`absolute inset-0 transition-opacity duration-1000 ${i === active ? "opacity-100" : "pointer-events-none opacity-0"}`}>
             {/* Full screen on phones, right half on larger screens. */}
             <div className="absolute inset-x-0 top-20 bottom-0 overflow-hidden md:top-[5.5rem] md:left-[48%]">
               <Image src={s.image} alt="" fill preload={i === 0} sizes="(max-width: 767px) 100vw, 52vw"
@@ -78,6 +80,7 @@ export default function Hero() {
                 style={{ background: `linear-gradient(to bottom, ${s.background}, transparent)` }} />
               <div className="absolute inset-y-0 left-0 hidden w-32 md:block"
                 style={{ background: `linear-gradient(to right, ${s.background}, transparent)` }} />
+              <Link href={photoHref(s.image)} aria-label="View this product" tabIndex={i === active ? 0 : -1} className="absolute inset-0" />
             </div>
             <div className="absolute inset-x-0 bottom-0 h-3/4 md:hidden"
               style={{ background: `linear-gradient(to top, ${s.background} 52%, transparent)` }} />
@@ -85,8 +88,8 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-24 md:justify-center md:pb-0">
-        <div key={active}>
+      <div className="pointer-events-none relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-24 md:justify-center md:pb-0">
+        <div key={active} className="max-w-md">
           <p data-fade className={`mb-4 text-xs font-semibold uppercase tracking-[0.3em] ${slide.light ? "text-charcoal" : "text-sand"}`}>{slide.eyebrow}</p>
           <h1 className="font-serif text-5xl leading-none font-medium lg:text-7xl">
             {slide.title.map((line) => (
@@ -96,7 +99,7 @@ export default function Hero() {
             ))}
           </h1>
           <p data-fade className="mt-4 max-w-md text-base opacity-85">{slide.text}</p>
-          <div data-fade className="mt-8">
+          <div data-fade className="pointer-events-auto mt-8 w-fit">
             <a href={slide.href}
               className="group inline-flex items-center gap-4 bg-ink py-2 pr-2 pl-6 text-xs font-semibold uppercase tracking-[0.16em] text-ivory ring-1 ring-ivory/25 transition-colors hover:bg-charcoal">
               {slide.cta}

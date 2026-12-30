@@ -72,8 +72,10 @@ export default function Header() {
               aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}>
               {open ? <CloseIcon /> : <MenuIcon />}
             </button>
-            <Link href="/" className="font-serif text-2xl font-semibold uppercase tracking-[0.18em] whitespace-nowrap">
-              Dua Fits
+            <Link href="/" className="flex items-center gap-2 font-serif text-xl sm:text-2xl font-semibold uppercase tracking-[0.18em] whitespace-nowrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/logo.png" alt="" className="h-11 w-auto rounded-lg" />
+              <span className="hidden sm:inline">Dua Fits</span>
             </Link>
           </div>
 

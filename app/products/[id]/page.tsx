@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
 import ProductView from "@/components/ProductView";
-import { findProduct, getAllProducts } from "@/lib/products";
+import { findProduct, getCatalog } from "@/lib/products";
 
 async function Content({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const all = await getAllProducts();
+  const all = await getCatalog();
   const product = findProduct(all, id);
   if (!product) notFound();
   // Same category first, then everything else.

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { photoHref } from "@/lib/photo-links";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -58,6 +59,7 @@ export default function NewLook() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img data-photo src={lookbook.image} alt="Model wearing a formal outfit" loading="lazy"
             className="h-full w-full object-cover" />
+          <Link href={photoHref(lookbook.image)} aria-label="View this outfit" className="absolute inset-0" />
           {lookbook.items.map((it, i) => (
             <button key={it.name} type="button" data-pin onClick={() => setActive(i)}
               aria-pressed={i === active} aria-label={`Show ${it.name}`}
