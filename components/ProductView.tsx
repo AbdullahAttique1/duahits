@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import type { Product } from "@/lib/products";
+import { isComingSoon } from "@/lib/availability";
 import { addToCart, save, useList } from "@/lib/store";
 
 gsap.registerPlugin(useGSAP);
@@ -99,10 +100,10 @@ export default function ProductView({ product, related }: { product: Product; re
               <span aria-live="polite" className="w-6 text-center text-sm">{qty}</span>
               <button type="button" aria-label="Increase quantity" className="px-4 py-3" onClick={() => setQty(Math.min(10, qty + 1))}>+</button>
             </div>
-            <button type="button" className={`${button} flex-1 bg-ink text-ivory hover:bg-charcoal`} onClick={() => {
+            <button type="button" disabled={isComingSoon(product.category)} className={`${button} flex-1 bg-ink text-ivory hover:bg-charcoal disabled:opacity-60`} onClick={() => {
               if (size) addToCart(item);
               setNote(size ? "Added to your bag." : "Please choose a size first.");
-            }}>Add to bag</button>
+            }}>{isComingSoon(product.category) ? "Coming soon" : "Add to bag"}</button>
           </div>
           <button data-detail type="button" className={`${button} mt-3 w-full`} aria-pressed={saved}
             onClick={() => save("wishlist", saved ? wishlist.filter((i) => i.id !== product.id) : [...wishlist, item])}>

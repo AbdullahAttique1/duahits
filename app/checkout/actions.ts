@@ -1,5 +1,6 @@
 "use server";
 
+import { isComingSoon } from "@/lib/availability";
 import { findProduct, getCatalog } from "@/lib/products";
 import { slugify } from "@/lib/slug";
 import { ensureSchema, getSql } from "@/lib/db";
@@ -18,7 +19,7 @@ export async function placeOrder(form: { name: string; phone: string; address: s
     const items = [];
     for (const i of cart) {
       const p = findProduct(catalog, slugify(String(i.name)));
-      if (!p) return { error: `${i.name} is not available. Remove it from your bag and try again.` };
+      if (!p || isComingSoon(p.category)) return { error: `${i.name} is not available. Remove it from your bag and try again.` };
       items.push({ name: p.name, price: p.price, size: String(i.size).slice(0, 40), qty: i.qty });
     }
     const total = items.reduce((n, i) => n + i.price * i.qty, 0);

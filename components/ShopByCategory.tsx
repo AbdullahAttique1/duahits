@@ -5,15 +5,18 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { isComingSoon, label } from "@/lib/availability";
+import { lookbook } from "@/lib/lookbook";
 import { placeholder } from "@/lib/placeholder-images";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const categories = [
   { slug: "suits", name: "Suits", image: placeholder.suit },
-  { slug: "blazers", name: "Blazers", image: placeholder.party },
   { slug: "shirts", name: "Shirts", image: placeholder.shirt },
+  { slug: "pants", name: "Trousers", image: lookbook.items[2].image },
   { slug: "belts", name: "Belts", image: placeholder.belt },
+  { slug: "blazers", name: "Blazers", image: placeholder.party },
 ];
 
 export default function ShopByCategory() {
@@ -35,7 +38,7 @@ export default function ShopByCategory() {
           Shop by category
         </h2>
 
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-10">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-5 lg:gap-8">
           {categories.map((c) => (
             <li key={c.slug} id={c.slug} data-reveal className="scroll-mt-28">
               <Link href={`/shop?c=${c.name}`} className="group flex flex-col items-center gap-4">
@@ -45,8 +48,8 @@ export default function ShopByCategory() {
                     <img src={c.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
                   </span>
                 </span>
-                <span className="font-serif text-2xl sm:text-3xl">{c.name}</span>
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/60 group-hover:text-ink">Shop now</span>
+                <span className="font-serif text-2xl sm:text-3xl">{label(c.name)}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/60 group-hover:text-ink">{isComingSoon(c.name) ? "Coming soon" : "Shop now"}</span>
               </Link>
             </li>
           ))}

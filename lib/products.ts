@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { COMING_SOON, isComingSoon } from "./availability";
 import { getSql } from "./db";
 import { tones } from "./color-tone";
 import { featuredProduct } from "./featured-product";
@@ -47,14 +48,14 @@ export function findProduct(products: Product[], key: string) {
 
 export async function getNewArrivals(): Promise<{ products: Product[]; isSample: boolean }> {
   await connection(); // read at request time so new stock shows without a rebuild
-  const sample = { products: sampleProducts, isSample: true };
+  const sample = { products: sampleProducts.filter((p) => !isComingSoon(p.category)), isSample: true };
   if (!process.env.DATABASE_URL) return sample;
   try {
     const rows = await getSql()`
       SELECT p.id, p.name, c.name AS category, p.price_pkr AS price, p.image_url AS image
       FROM products p
       JOIN categories c ON c.id = p.category_id
-      WHERE p.is_new
+      WHERE p.is_new AND c.name <> ALL(${COMING_SOON})
       ORDER BY p.created_at DESC, p.id
       LIMIT 8`;
     return rows.length ? { products: rows as Product[], isSample: false } : sample;

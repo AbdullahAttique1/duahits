@@ -18,7 +18,7 @@ export const heroSlides = [
     eyebrow: "Occasion Wear",
     title: ["Made for", "the big day."],
     text: "Suits and blazers for weddings, events and everything after.",
-    cta: "Explore blazers",
+    cta: "Blazers coming soon",
     href: "/shop?c=Blazers",
   },
   {
