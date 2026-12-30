@@ -1,6 +1,10 @@
 import { connection } from "next/server";
 import { getSql } from "./db";
+import { tones } from "./color-tone";
+import { featuredProduct } from "./featured-product";
+import { lookbook } from "./lookbook";
 import { placeholder } from "./placeholder-images";
+import { slugify } from "./slug";
 
 export type Product = {
   id: number;
@@ -8,6 +12,8 @@ export type Product = {
   category: string;
   price: number;
   image: string;
+  /** Extra photos for the product page. */
+  images?: string[];
 };
 
 /** Shown until the database is connected and seeded. Names and prices are made up. */
@@ -19,6 +25,25 @@ const sampleProducts: Product[] = [
   { id: 5, name: "Ivory Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
   { id: 6, name: "Camel Overcoat Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
 ];
+
+/** Items shown in other home page sections, so each one has a product page. Sample prices. */
+const extraProducts: Product[] = [
+  { id: 101, name: "Slim Fit Dress Trousers", category: "Trousers", price: 4500, image: lookbook.items[2].image },
+  ...tones.flatMap((t) => t.suits).map((s, i) => (
+    { id: 102 + i, name: s.name, category: "Suits", price: 16500 + (i % 4) * 2000, image: s.src })),
+];
+
+/** Adds the extra items, plus extra photos for the featured suit. */
+function withExtras(products: Product[]): Product[] {
+  const names = new Set(products.map((p) => p.name));
+  return [...products, ...extraProducts.filter((p) => !names.has(p.name))].map((p) =>
+    p.name === featuredProduct.name ? { ...p, images: featuredProduct.photos.map((x) => x.src) } : p);
+}
+
+/** Finds a product by its id or by its name written as a slug. */
+export function findProduct(products: Product[], key: string) {
+  return products.find((p) => String(p.id) === key || slugify(p.name) === key);
+}
 
 export async function getNewArrivals(): Promise<{ products: Product[]; isSample: boolean }> {
   await connection(); // read at request time so new stock shows without a rebuild
@@ -41,15 +66,15 @@ export async function getNewArrivals(): Promise<{ products: Product[]; isSample:
 
 export async function getAllProducts(): Promise<Product[]> {
   await connection();
-  if (!process.env.DATABASE_URL) return sampleProducts;
+  if (!process.env.DATABASE_URL) return withExtras(sampleProducts);
   try {
     const rows = await getSql()`
       SELECT p.id, p.name, c.name AS category, p.price_pkr AS price, p.image_url AS image
       FROM products p JOIN categories c ON c.id = p.category_id
       ORDER BY p.created_at DESC, p.id`;
-    return rows.length ? (rows as Product[]) : sampleProducts;
+    return withExtras(rows.length ? (rows as Product[]) : sampleProducts);
   } catch (error) {
     console.error("Could not load products:", error);
-    return sampleProducts;
+    return withExtras(sampleProducts);
   }
 }

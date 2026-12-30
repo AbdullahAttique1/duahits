@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { featuredProduct as product } from "@/lib/featured-product";
 
+import { productHref } from "@/lib/slug";
 import { addToCart } from "@/lib/store";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -51,15 +53,17 @@ export default function FeaturedProduct() {
         <div className="grid grid-cols-2 gap-2">
           {product.photos.map((photo) => (
             <div key={photo.src} data-shot className="aspect-[3/4] overflow-hidden bg-charcoal">
+              <Link href={productHref(product.name)} className="block h-full w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo.src} alt={photo.alt} loading="lazy" style={{ objectPosition: photo.focus }}
                 className="h-full w-full object-cover" />
+              </Link>
             </div>
           ))}
         </div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 data-detail id="featured-title" className="font-serif text-4xl sm:text-5xl">{product.name}</h2>
+          <h2 data-detail id="featured-title" className="font-serif text-4xl sm:text-5xl"><Link href={productHref(product.name)}>{product.name}</Link></h2>
           <p data-detail className="mt-3 text-lg font-semibold">Rs {price.format(product.price)}</p>
           <p data-detail className="mt-4 text-sm text-charcoal/80">{product.text}</p>
           <ul data-detail className="mt-4 list-disc pl-5 text-sm text-charcoal/80">

@@ -23,13 +23,13 @@ Announcement bar, header with mobile menu, animated hero, shop by category, new 
 New Look lookbook, delivery banner,
 featured product, features,
 new season banner, journal,
-brand story, collection banner, perfect-fit blazers, photo gallery, reviews (sample text), FAQ, footer.
+brand story, collection banner, perfect-fit blazers, photo gallery, reviews (sample text), FAQ (sample answers), footer, product pages.
 Search, wishlist, account and bag buttons are visual only for now.
 
 ## Before launch
 - Replace the Moss photos with your own or licensed ones.
 - Replace sample products, prices and reviews.
-- Fill in the FAQ answers (`components/Faq.tsx`), contact details and social links (`components/Footer.tsx`).
+- Replace the sample FAQ answers (`components/Faq.tsx`) and product text (`components/ProductView.tsx`); add contact details and social links (`components/Footer.tsx`).
 - Confirm the "Free delivery across Pakistan" message and the payment methods.
 - Search, wishlist, account, bag and newsletter are not connected yet.
 

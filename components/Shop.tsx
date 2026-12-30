@@ -24,7 +24,7 @@ export default function Shop({ products, initial }: { products: Product[]; initi
           <li key={p.id}>
             <Link href={`/products/${p.id}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt="" className="aspect-[3/4] w-full object-cover" />
+              <img src={p.image} alt="" referrerPolicy="no-referrer" className="aspect-[3/4] w-full object-cover object-top" />
               <h2 className="mt-3 font-serif text-xl">{p.name}</h2>
               <p className="text-sm font-semibold">Rs {p.price.toLocaleString("en-PK")}</p>
             </Link>

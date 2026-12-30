@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { placeholder, portraits } from "@/lib/placeholder-images";
+import { productHref } from "@/lib/slug";
 import { ArrowUpRight } from "./icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -50,7 +52,8 @@ export default function PerfectFit() {
             </a>
           </li>
           {blazers.map((b) => (
-            <li key={b.name} className="group">
+            <li key={b.name}>
+              <Link href={productHref(b.name)} className="group block">
               <div data-frame className="aspect-[3/4] overflow-hidden bg-charcoal">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={b.image} alt={b.name} loading="lazy"
@@ -60,6 +63,7 @@ export default function PerfectFit() {
                 <h3 className="mt-3 font-serif text-xl">{b.name}</h3>
                 <p className="mt-1 text-sm font-semibold">Rs {price.format(b.price)}</p>
               </div>
+              </Link>
             </li>
           ))}
         </ul>

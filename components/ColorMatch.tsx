@@ -2,9 +2,11 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { productHref } from "@/lib/slug";
 import { tones, type ToneId } from "@/lib/color-tone";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -48,11 +50,13 @@ export default function ColorMatch() {
               <ul className="mt-6 flex flex-wrap justify-center gap-3 sm:gap-4">
                 {tone.suits.map((suit) => (
                   <li key={suit.src} data-result className="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)]">
+                    <Link href={productHref(suit.name)} className="block">
                     <span className="relative block aspect-[3/4] overflow-hidden bg-ink/10">
                       <Image src={suit.src} alt={suit.name} fill unoptimized={suit.src.startsWith("https")} referrerPolicy="no-referrer"
                         sizes="(max-width: 640px) 50vw, 330px" className="object-cover object-top" />
                     </span>
                     <span className="mt-2 block font-serif text-lg sm:text-xl">{suit.name}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
