@@ -16,10 +16,17 @@ function read(list: List): Item[] {
   return cache[list]!;
 }
 
-export function save(list: List, items: Item[]) {
+const toast = (text: string, href: string) => window.dispatchEvent(new CustomEvent("toast", { detail: { text, href } }));
+
+export function save(list: List, items: Item[], message?: string) {
+  const change = items.length - read(list).length;
+  const text = message ?? (list === "cart"
+    ? change < 0 ? "Removed from your bag" : "Bag updated"
+    : change < 0 ? "Removed from wishlist" : "Saved to wishlist");
   cache[list] = items;
   try { localStorage.setItem(list, JSON.stringify(items)); } catch {}
   listeners.forEach((l) => l());
+  if (text) toast(text, `/${list}`);
 }
 
 export function addToCart(item: Item) {
@@ -27,7 +34,7 @@ export function addToCart(item: Item) {
   const same = (i: Item) => i.id === item.id && i.size === item.size;
   save("cart", items.some(same)
     ? items.map((i) => (same(i) ? { ...i, qty: Math.min(10, i.qty + item.qty) } : i))
-    : [...items, item]);
+    : [...items, item], "Added to your bag");
 }
 
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };

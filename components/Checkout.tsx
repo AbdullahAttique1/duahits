@@ -32,7 +32,7 @@ export default function Checkout() {
         const result = await placeOrder({ name: data.name, phone: data.phone, address: data.address, payment: method }, items);
         if (result.error) return setMessage(result.error);
         setPlaced(`Order #${result.id} received, total Rs ${result.total?.toLocaleString("en-PK")}. ${method === "cod" ? "Pay when it arrives." : "You have not paid yet. We will contact you about payment."}`);
-        save("cart", []);
+        save("cart", [], "");
       } catch {
         setMessage("Connection problem. Your order may not have been saved.");
       } finally {

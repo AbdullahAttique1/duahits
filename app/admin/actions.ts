@@ -1,5 +1,6 @@
 "use server";
 
+import { UTApi } from "uploadthing/server";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { isAdmin, signIn } from "@/lib/admin-auth";
@@ -19,8 +20,17 @@ export async function logout() {
 export async function addProduct(form: FormData) {
   if (!(await isAdmin())) redirect("/admin");
   const text = (key: string) => String(form.get(key) ?? "").trim();
-  const name = text("name"), image = text("image"), price = Number(text("price"));
-  if (!name || !image.startsWith("https://") || !Number.isInteger(price) || price <= 0) redirect("/admin?m=invalid");
+  let image = text("image");
+  const file = form.get("file");
+  const name = text("name"), price = Number(text("price"));
+  if (!name || !Number.isInteger(price) || price <= 0) redirect("/admin?m=invalid");
+  if (file instanceof File && file.size > 0) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 4 * 1024 * 1024) redirect("/admin?m=file");
+    const result = await new UTApi().uploadFiles(file).catch((error) => { console.error(error); return null; });
+    if (!result?.data) redirect("/admin?m=upload");
+    image = result.data.ufsUrl;
+  }
+  if (!image.startsWith("https://")) redirect("/admin?m=invalid");
   const slug = `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
   await ensureSchema();
   await getSql()`

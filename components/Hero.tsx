@@ -17,7 +17,6 @@ const SECONDS_PER_SLIDE = 6;
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   const slide = heroSlides[active];
 
   // Text reveal and slow image zoom each time the slide changes.
@@ -57,11 +56,6 @@ export default function Hero() {
       });
     });
   }, { scope: root, dependencies: [active], revertOnUpdate: true });
-
-  useGSAP(() => {
-    progress.current?.paused(paused);
-  }, { dependencies: [paused, active] });
-
   return (
     <section ref={root} aria-roledescription="carousel" aria-label="Featured collections"
       style={{ backgroundColor: slide.background }}
@@ -121,10 +115,6 @@ export default function Hero() {
             </span>
           </button>
         ))}
-        <button type="button" onClick={() => setPaused(!paused)}
-          className="ml-2 py-2 text-xs uppercase tracking-widest motion-reduce:hidden">
-          {paused ? "Play" : "Pause"}
-        </button>
       </div>
     </section>
   );

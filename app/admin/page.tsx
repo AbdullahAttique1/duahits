@@ -30,7 +30,8 @@ function Gate({ children }: { children: ReactNode }) {
 
 const messages: Record<string, string> = {
   wrong: "Sign-in failed. Check the password.", added: "Product added.", saved: "Saved.", deleted: "Product deleted.",
-  invalid: "Enter a name, a whole price and an image link starting with https://.",
+  invalid: "Enter a name, a whole price, and upload an image or paste an https:// link.",
+  file: "Use a JPG, PNG or WebP image up to 4 MB.", upload: "Upload failed. Check UPLOADTHING_TOKEN and try again.",
 };
 type Order = { id: number; name: string; phone: string; address: string; payment: string; total_pkr: number; created_at: Date; status: string;
   items: { name: string; size: string; qty: number }[] };
@@ -146,7 +147,10 @@ async function Admin({ searchParams }: { searchParams: Promise<{ m?: string }> }
         <select name="category" aria-label="Category" className={field}>
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
-        <input name="image" type="url" required aria-label="Image link" placeholder="Image link (https://…)" className={field} />
+        <label className="text-sm">Upload image (JPG, PNG or WebP, up to 4 MB)
+          <input name="file" type="file" accept="image/jpeg,image/png,image/webp" className={field} />
+        </label>
+        <input name="image" type="url" aria-label="Image link" placeholder="Or paste an image link (https://…)" className={field} />
         <button className={`${button} sm:col-span-2`}>Add product</button>
       </form>
         </section>
