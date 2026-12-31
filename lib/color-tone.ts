@@ -1,20 +1,19 @@
 // Suits shown for each skin tone. Styling suggestions, not rules: edit freely.
-// To move a photo to another tone, move its line. Pinterest links are images
+// To move a photo to another tone, move its line. Kaamil photos are
 // owned by others: get permission or replace them before launch.
 export type ToneId = "fair" | "wheatish" | "tan" | "deep";
 
 export type Suit = { name: string; src: string };
 
-const pin = (name: string, path: string): Suit => ({ name, src: `https://i.pinimg.com/${path}.jpg` });
 
 export const tones: { id: ToneId; name: string; hex: string; advice: string; suits: Suit[] }[] = [
   {
     id: "fair", name: "Fair", hex: "#ebc7a6",
     advice: "Colours to look for: navy, charcoal and maroon.",
     suits: [
-      pin("Fair Look 1", "736x/95/3b/a8/953ba89af3d8d43de46509c5415d77b9"),
-      pin("Fair Look 2", "736x/a7/14/c3/a714c3eb0688bef4bf7c59f63a1623fe"),
-      pin("Fair Look 3", "736x/20/ce/77/20ce77c9fc8cb175f7d8e49e61181284"),
+      { name: "Fair Look 1", src: "https://kaamil.com.pk/cdn/shop/files/KAAMIL_burgundy_04_full_outfit_1122x1402_473d4501-340a-4ac4-bf8b-dfb934e52c51.png?v=1792599994&width=900" },
+      { name: "Fair Look 2", src: "https://kaamil.com.pk/cdn/shop/files/SkyBluePinstripes_NavyPleats.png?v=1794309757&width=900" },
+      { name: "Fair Look 3", src: "https://kaamil.com.pk/cdn/shop/files/KAAMIL_burgundy_03_shirt_1122x1402_eb3e2541-62a9-4714-bd08-5d1a30ab7584.png?v=1792599994&width=900" },
     ],
   },
   {
@@ -22,8 +21,8 @@ export const tones: { id: ToneId; name: string; hex: string; advice: string; sui
     advice: "Colours to look for: navy, grey and burgundy.",
     suits: [
       { name: "Navy Two-Piece", src: "/images/hero-studio.jpg" },
-      pin("Wheatish Look 2", "736x/10/69/cb/1069cb1ad741c9ed7c36a56df0fedb9c"),
-      pin("Wheatish Look 3", "736x/39/bc/05/39bc0559fb7fa558d9493424d9ed30a4"),
+      { name: "Wheatish Look 2", src: "https://kaamil.com.pk/cdn/shop/files/KAAMILBlueShirtandSteelTrousersEnsemble.png?v=1794308644&width=900" },
+      { name: "Wheatish Look 3", src: "https://kaamil.com.pk/cdn/shop/files/light-grey-matte-henley-standing.png?v=1797936687&width=900" },
     ],
   },
   {
@@ -31,8 +30,8 @@ export const tones: { id: ToneId; name: string; hex: string; advice: string; sui
     advice: "Colours to look for: cool grey and rich maroon.",
     suits: [
       { name: "Navy Three-Piece", src: "/images/hero-lounge.jpg" },
-      pin("Tan Look 2", "1200x/e4/14/84/e41484243865772e0189918810aa0446"),
-      pin("Tan Look 3", "1200x/5e/f7/d5/5ef7d589449dbac43cea74e62696c5c9"),
+      { name: "Tan Look 2", src: "https://kaamil.com.pk/cdn/shop/files/Black_image1.png?v=1786840139&width=900" },
+      { name: "Tan Look 3", src: "https://kaamil.com.pk/cdn/shop/files/ModernStreet-LuxeEditorialPortrait.png?v=1792599295&width=900" },
     ],
   },
   {
@@ -40,8 +39,8 @@ export const tones: { id: ToneId; name: string; hex: string; advice: string; sui
     advice: "Colours to look for: camel, tan and maroon.",
     suits: [
       { name: "Charcoal Three-Piece", src: "/images/hero-office.jpg" },
-      pin("Deep Look 2", "736x/e6/7f/3d/e67f3dbcddb56c198f325ee7e4f721c9"),
-      pin("Deep Look 3", "736x/43/2a/a2/432aa26780285ade5072c72bf4cebc13"),
+      { name: "Deep Look 2", src: "https://kaamil.com.pk/cdn/shop/files/new_brown1.png?v=1790369916&width=900" },
+      { name: "Deep Look 3", src: "https://kaamil.com.pk/cdn/shop/files/LuxuryCreamCable-KnitPortrait.png?v=1796659265&width=900" },
     ],
   },
 ];
