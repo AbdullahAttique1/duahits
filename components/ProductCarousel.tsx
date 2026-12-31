@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -102,6 +103,7 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
       <ul ref={track} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {products.map((p) => (
           <li key={p.id} className="group w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3rem)/4)]">
+            <Link href={`/product/${p.slug}`} className="block">
             <div data-frame className="relative aspect-[3/4] overflow-hidden bg-charcoal">
               <div data-photo className="h-full w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -115,6 +117,7 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
               <h3 className="mt-1 font-serif text-xl">{p.name}</h3>
               <p className="mt-1 text-sm font-semibold">Rs {price.format(p.price)}</p>
             </div>
+            </Link>
           </li>
         ))}
       </ul>

@@ -74,7 +74,7 @@ export default function NewLook() {
             <div className="min-w-0">
               <h3 data-pick className="font-serif text-xl leading-tight">{item.name}</h3>
               <p data-pick className="mt-1 text-sm font-semibold">Rs {price.format(item.price)}</p>
-              <a data-pick href="#new-arrivals"
+              <a data-pick href={`/shop?category=${item.category}`}
                 className="mt-2 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-widest">
                 Shop now <ArrowUpRight />
               </a>

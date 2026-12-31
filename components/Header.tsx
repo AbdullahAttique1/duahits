@@ -4,21 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useBag } from "@/lib/store";
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
 
 gsap.registerPlugin(useGSAP);
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "#shop" },
-  { label: "Your Colours", href: "#color-match" },
-  { label: "Belts", href: "#belts" },
-  { label: "Blazers", href: "#blazers" },
-  { label: "About", href: "#about" },
+  { label: "Shop", href: "/shop" },
+  { label: "Your Colours", href: "/#color-match" },
+  { label: "Belts", href: "/shop?category=belts" },
+  { label: "Blazers", href: "/shop?category=blazers" },
+  { label: "About", href: "/#about" },
 ];
 
 export default function Header() {
   const root = useRef<HTMLElement>(null);
+  const count = useBag().reduce((sum, item) => sum + item.qty, 0);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [stuck, setStuck] = useState(false);
@@ -85,16 +87,21 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <button type="button" data-nav aria-label="Search"><SearchIcon /></button>
-            <button type="button" data-nav aria-label="Wishlist" className="hidden sm:block"><HeartIcon /></button>
-            <button type="button" data-nav aria-label="Account" className="hidden sm:block"><UserIcon /></button>
-            <button type="button" data-nav aria-label="Shopping bag"><BagIcon /></button>
+            <Link href="/shop" data-nav aria-label="Search"><SearchIcon /></Link>
+            <Link href="/wishlist" data-nav aria-label="Wishlist" className="hidden sm:block"><HeartIcon /></Link>
+            <Link href="/account" data-nav aria-label="Track your order" className="hidden sm:block"><UserIcon /></Link>
+            <Link href="/cart" data-nav aria-label={`Shopping bag, ${count} items`} className="relative">
+              <BagIcon />
+              {count > 0 && (
+                <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-ink px-1 text-[0.6rem] text-ivory">{count}</span>
+              )}
+            </Link>
           </div>
         </div>
 
         {open && (
           <nav id="mobile-menu" data-menu aria-label="Mobile" className="flex flex-col px-6 pb-5 lg:hidden">
-            {links.map((link) => (
+            {[...links, { label: "Wishlist", href: "/wishlist" }, { label: "Track order", href: "/account" }].map((link) => (
               <Link key={link.label} href={link.href} onClick={() => setOpen(false)}
                 className="border-t border-ink/10 py-3 font-serif text-2xl">
                 {link.label}

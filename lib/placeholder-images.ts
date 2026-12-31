@@ -1,34 +1,33 @@
-// TEMPORARY PLACEHOLDERS: these photos belong to Moss (moss.co.uk).
-// Replace them with Dua Fits' own or licensed photography before launch.
-const CDN = "https://cdn.moss.co.uk/1/cms";
+// TEMPORARY PHOTOS from kaamil.com.pk, picked by file name. They belong to Kaamil:
+// get permission or replace them with Dua Fits photos before selling.
+const CDN = "https://kaamil.com.pk/cdn/shop/files";
 
 export const placeholder = {
-  suit: `${CDN}/1cdcb0d3_suit_mobile.jpg`,
-  shirt: `${CDN}/14805648_shirt_mobile.jpg`,
-  knit: `${CDN}/b530f874_knit_mobile.jpg`,
-  coat: `${CDN}/8225d5a7_coats_mobile.jpg`,
-  party: `${CDN}/f7214d03_partywear_mobile.jpg`,
-  wedding: `${CDN}/32c982b5_wedding_mobile.jpg`,
+  suit: `${CDN}/SophisticatedPinstripeStudioPortrait.png?v=1790868107&width=900`,
+  shirt: `${CDN}/SkyBluePinstripes_NavyPleats.png?v=1794309757&width=900`,
+  knit: `${CDN}/LuxuryCreamCable-KnitPortrait.png?v=1796659265&width=900`,
+  coat: `${CDN}/BrownPlaidTieFashionPortrait.png?v=1796661267&width=900`,
+  party: `${CDN}/Branded-FreeBlackFormalwearArrangement.png?v=1797329581&width=900`,
+  wedding: `${CDN}/MonochromeGurkhaTailoringEditorial-3.png?v=1796915209&width=900`,
   // Free to use under the Unsplash License.
   belt: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?fm=jpg&q=75&w=900&auto=format&fit=crop",
 };
 
-/** More temporary photos (same Moss source, same rule: replace before launch). */
 export const portraits = {
-  formal: `${CDN}/0f455614_fr_70_mobile.jpg`,
-  menu: `${CDN}/17713006_overlay_menu_banner_mobile.jpg`,
-  suits: `${CDN}/3ded8f96_suits-one-mob.jpg`,
-  evening: `${CDN}/532c113f_partywear-one-mob.jpg`,
+  formal: `${CDN}/PolishedBusiness-CasualStudioPortrait.png?v=1792508995&width=900`,
+  menu: `${CDN}/RelaxedStripedShirtMenswearPortrait.png?v=1790868275&width=900`,
+  suits: `${CDN}/timeless_business_casual_look.png?v=1796998183&width=900`,
+  evening: `${CDN}/SophisticatedOliveTrousersEditorialPortrait.png?v=1796748479&width=900`,
 };
 
 export const wide = {
-  coats: `${CDN}/a720976c_coats_dt.jpg`,
-  knit: `${CDN}/b0647546_knit_dt.jpg`,
-  suit: `${CDN}/8142313a_suit_dt_2.jpg`,
-  evening: `${CDN}/7ed4c699_partywear_dt_1.jpg`,
-  party: `${CDN}/827eefef_partywear_dt_2.jpg`,
-  hire: `${CDN}/f914b018_hire.jpg`,
-  editorial: `${CDN}/67e71838_editorial.jpg`,
-  tailoring: `${CDN}/6cb801cd_custom-made.jpg`,
-  sizing: `${CDN}/7df1cf89_size-guide.jpg`,
+  coats: `${CDN}/Cinematic_Nighttime_Luxury_Arrival.png?v=1785939269&width=1100`,
+  knit: `${CDN}/light-grey-matte-henley-standing.png?v=1797936687&width=900`,
+  suit: `${CDN}/Contemplative_Evening_in_a_Luxury_Lobby.png?v=1785938907&width=1100`,
+  evening: `${CDN}/Moody_Luxe_Restaurant_Portrait.png?v=1785935253&width=1100`,
+  party: `${CDN}/ModernStreet-LuxeEditorialPortrait.png?v=1792599295&width=1100`,
+  hire: `${CDN}/KAAMILBlueShirtandSteelTrousersEnsemble.png?v=1794308644&width=900`,
+  editorial: `${CDN}/05_brown_accessories_flatlay.png?v=1794308882&width=900`,
+  tailoring: `${CDN}/MonochromeGurkhaTailoringEditorial-3.png?v=1796915209&width=1100`,
+  sizing: `${CDN}/BrownPlaidTieFashionPortrait.png?v=1796661267&width=1100`,
 };

@@ -9,7 +9,7 @@ export const heroSlides = [
     title: ["Dress better.", "Work smarter."],
     text: "Sharp formalwear for men, made for long days and important rooms.",
     cta: "Shop the collection",
-    href: "#shop",
+    href: "/shop",
   },
   {
     image: "/images/hero-office.jpg",
@@ -19,7 +19,7 @@ export const heroSlides = [
     title: ["Made for", "the big day."],
     text: "Suits and blazers for weddings, events and everything after.",
     cta: "Explore blazers",
-    href: "#blazers",
+    href: "/shop?category=blazers",
   },
   {
     image: "/images/hero-studio.jpg",
@@ -29,6 +29,6 @@ export const heroSlides = [
     title: ["Crisp from", "nine to five."],
     text: "Sharp suits, crisp shirts and belts to finish the look.",
     cta: "Shop belts",
-    href: "#belts",
+    href: "/shop?category=belts",
   },
 ];

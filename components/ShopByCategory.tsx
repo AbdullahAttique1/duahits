@@ -41,7 +41,7 @@ export default function ShopByCategory() {
         <ul className="grid grid-cols-2 gap-3 lg:flex lg:items-center lg:justify-between lg:gap-6">
           {categories.map((c, i) => (
             <li key={c.slug} id={c.slug} data-reveal className={`scroll-mt-28 ${c.order}`}>
-              <Link href="#new-arrivals" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
+              <Link href={`/shop?category=${c.slug}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
                 className="relative block aspect-[3/4] overflow-hidden bg-charcoal lg:aspect-auto lg:overflow-visible lg:bg-transparent">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover lg:hidden" />

@@ -1,5 +1,5 @@
-/** Sample payment methods: keep only the ones you accept. */
-const payments = ["Visa", "Mastercard", "Cash on delivery"];
+/** The methods offered at checkout. */
+const payments = ["Cash on delivery", "JazzCash", "Easypaisa"];
 
 export default function FooterBottom() {
   return (
