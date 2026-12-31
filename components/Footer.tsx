@@ -1,17 +1,16 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { subscribe } from "@/app/actions/shop";
 import FooterBottom from "./FooterBottom";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const columns = [
-  { title: "Shop", links: [["All products", "/shop"], ["Belts", "/shop?category=belts"], ["Blazers", "/shop?category=blazers"], ["Track order", "/account"]] },
-  { title: "About", links: [["Our brand", "/#about"], ["Features", "/#features"], ["Journal", "/#journal"], ["FAQ", "/#faq"]] },
+  { title: "Shop", links: [["Categories", "#shop"], ["New arrivals", "#new-arrivals"], ["Belts", "/shop?c=Belts"], ["Blazers", "/shop?c=Blazers"]] },
+  { title: "About", links: [["Our brand", "#about"], ["Features", "#features"], ["Journal", "#journal"], ["FAQ", "#faq"]] },
 ];
 
 /** Add your real details here. Empty ones stay hidden. */
@@ -32,7 +31,7 @@ const heading = "mb-4 text-xs font-semibold uppercase tracking-[0.16em]";
 
 export default function Footer() {
   const root = useRef<HTMLElement>(null);
-  const [state, subscribeAction, pending] = useActionState(subscribe, { message: "" });
+  const [sent, setSent] = useState(false);
   const details = contact.filter((c) => c.value);
 
   useGSAP(() => {
@@ -52,14 +51,14 @@ export default function Footer() {
           <div data-col>
             <h2 className={heading}>Newsletter</h2>
             <p className="text-sm text-charcoal/70">News on new arrivals and offers.</p>
-            <form className="mt-4 max-w-sm" action={subscribeAction}>
+            <form className="mt-4 max-w-sm" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
               <label htmlFor="news-email" className="sr-only">Email address</label>
-              <input id="news-email" name="email" type="email" required placeholder="Your email address"
+              <input id="news-email" type="email" required placeholder="Your email address"
                 className="w-full border-b border-ink/30 bg-transparent py-3 text-sm" />
-              <button type="submit" disabled={pending} className="mt-4 w-full bg-ink py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-charcoal">
+              <button type="submit" className="mt-4 w-full bg-ink py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-charcoal">
                 Subscribe
               </button>
-              <p role="status" className="mt-2 text-sm">{state.message}</p>
+              <p role="status" className="mt-2 text-sm">{sent ? "Sign-up is not open yet." : ""}</p>
             </form>
           </div>
 

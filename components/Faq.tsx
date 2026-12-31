@@ -7,12 +7,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-/** Replace each answer in [brackets] with your real policy. */
+/** Sample answers: replace with your real policy before launch. */
 const faqs = [
-  { q: "How do I choose my size?", a: "[Add your size chart and measuring guide here.]" },
-  { q: "How long does delivery take?", a: "[Add delivery times and charges here.]" },
-  { q: "Can I return or exchange an item?", a: "[Add your return and exchange policy here.]" },
-  { q: "Which payment methods do you accept?", a: "[Add your payment methods here.]" },
+  { q: "How do I choose my size?", a: "Measure your chest and waist over a light shirt and match them to the size on the product page. If you are between two sizes, go one size up." },
+  { q: "How long does delivery take?", a: "Orders usually arrive in 3 to 5 working days, or up to 7 for remote areas. Delivery is free across Pakistan." },
+  { q: "Can I return or exchange an item?", a: "Yes. You can exchange or return unworn items with tags within 14 days of delivery." },
+  { q: "Which payment methods do you accept?", a: "We accept cash on delivery, JazzCash and Easypaisa." },
 ];
 
 export default function Faq() {

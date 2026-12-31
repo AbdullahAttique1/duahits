@@ -1,14 +1,6 @@
-import type { Metadata } from "next";
-import SiteShell from "@/components/SiteShell";
-import Wishlist from "@/components/Wishlist";
+import PageShell from "@/components/PageShell";
+import ListView from "@/components/ListView";
 
-export const metadata: Metadata = { title: "Wishlist | Dua Fits" };
-
-export default function WishlistPage() {
-  return (
-    <SiteShell>
-      <h1 className="font-serif text-5xl">Wishlist</h1>
-      <Wishlist />
-    </SiteShell>
-  );
+export default function Page() {
+  return <PageShell title="Wishlist"><ListView list="wishlist" /></PageShell>;
 }

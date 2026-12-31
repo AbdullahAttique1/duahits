@@ -102,8 +102,8 @@ export default function ProductCarousel({ products, isSample }: { products: Prod
 
       <ul ref={track} className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {products.map((p) => (
-          <li key={p.id} className="group w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3rem)/4)]">
-            <Link href={`/product/${p.slug}`} className="block">
+          <li key={p.id} className="group relative w-[72%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-3rem)/4)]">
+            <Link href={`/products/${p.id}`} className="block">
             <div data-frame className="relative aspect-[3/4] overflow-hidden bg-charcoal">
               <div data-photo className="h-full w-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

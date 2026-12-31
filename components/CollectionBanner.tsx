@@ -63,7 +63,7 @@ export default function CollectionBanner() {
         <p data-fade className="mt-3 text-sm text-ivory/85">Formal wear for work, weddings and evenings.</p>
         <div data-fade className="mt-8 flex flex-wrap justify-center gap-3">
           <a href="#shop" className={`${button} bg-ivory text-ink hover:bg-sand`}>Shop by category</a>
-          <a href="/shop" className={`${button} border border-ivory hover:bg-ivory hover:text-ink`}>New arrivals</a>
+          <a href="#new-arrivals" className={`${button} border border-ivory hover:bg-ivory hover:text-ink`}>New arrivals</a>
         </div>
       </div>
     </section>

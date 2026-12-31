@@ -45,7 +45,7 @@ export default function SeasonBanner() {
         </div>
       ))}
 
-      <a data-cta href="/shop"
+      <a data-cta href="#new-arrivals"
         className="relative mt-4 inline-flex items-center gap-3 bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-sand">
         Shop new arrivals <ArrowUpRight />
       </a>

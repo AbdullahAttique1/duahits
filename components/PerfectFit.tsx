@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { placeholder, portraits } from "@/lib/placeholder-images";
+import { productHref } from "@/lib/slug";
 import { ArrowUpRight } from "./icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -40,7 +42,7 @@ export default function PerfectFit() {
         <h2 id="fit-title" data-title className="mb-8 font-serif text-4xl sm:text-5xl">Your perfect-fit blazer</h2>
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
           <li className="col-span-2 lg:col-span-1">
-            <a href="/shop?category=blazers" data-frame className="group relative block aspect-[3/4] overflow-hidden bg-charcoal">
+            <a href="/shop?c=Blazers" data-frame className="group relative block aspect-[3/4] overflow-hidden bg-charcoal">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={portraits.formal} alt="" loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -50,16 +52,18 @@ export default function PerfectFit() {
             </a>
           </li>
           {blazers.map((b) => (
-            <li key={b.name} className="group">
-              <a href="/shop?category=blazers" aria-label={`Shop ${b.name}`} data-frame className="block aspect-[3/4] overflow-hidden bg-charcoal">
+            <li key={b.name}>
+              <Link href={productHref(b.name)} className="group block">
+              <div data-frame className="aspect-[3/4] overflow-hidden bg-charcoal">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={b.image} alt={b.name} loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              </a>
+              </div>
               <div data-info>
                 <h3 className="mt-3 font-serif text-xl">{b.name}</h3>
                 <p className="mt-1 text-sm font-semibold">Rs {price.format(b.price)}</p>
               </div>
+              </Link>
             </li>
           ))}
         </ul>

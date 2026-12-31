@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import CategorySections from "@/components/CategorySections";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import BrandStory from "@/components/BrandStory";
 import ColorMatch from "@/components/ColorMatch";
@@ -13,23 +14,10 @@ import Hero from "@/components/Hero";
 import Journal from "@/components/Journal";
 import NewArrivals from "@/components/NewArrivals";
 import NewLook from "@/components/NewLook";
-import PerfectFit from "@/components/PerfectFit";
 import Reviews from "@/components/Reviews";
 import SeasonBanner from "@/components/SeasonBanner";
 import ShippingBanner from "@/components/ShippingBanner";
 import ShopByCategory from "@/components/ShopByCategory";
-import { getCatalogue } from "@/lib/products";
-
-async function Colours() {
-  const { products, isSample } = await getCatalogue();
-  const tagged = isSample ? [] : products.map((p) => ({ slug: p.slug, name: p.name, src: p.image, tones: p.tones }));
-  return <ColorMatch products={tagged} />;
-}
-
-async function Featured() {
-  const { products } = await getCatalogue();
-  return <FeaturedProduct item={products.find((p) => p.categorySlug === "suits") ?? products[0]} />;
-}
 
 export default function Home() {
   return (
@@ -42,22 +30,20 @@ export default function Home() {
         <Header />
         <main id="main">
           <Hero />
-          <Suspense fallback={<ColorMatch />}>
-            <Colours />
-          </Suspense>
+          <ColorMatch />
           <ShopByCategory />
           <NewArrivals />
+          <Suspense>
+            <CategorySections />
+          </Suspense>
           <NewLook />
           <ShippingBanner />
-          <Suspense fallback={null}>
-            <Featured />
-          </Suspense>
+          <FeaturedProduct />
           <Features />
           <SeasonBanner />
           <Journal />
           <BrandStory />
           <CollectionBanner />
-          <PerfectFit />
           <Gallery />
           <Reviews />
           <Faq />

@@ -1,14 +1,6 @@
-import type { Metadata } from "next";
-import Bag from "@/components/Bag";
-import SiteShell from "@/components/SiteShell";
+import PageShell from "@/components/PageShell";
+import ListView from "@/components/ListView";
 
-export const metadata: Metadata = { title: "Your bag | Dua Fits" };
-
-export default function CartPage() {
-  return (
-    <SiteShell>
-      <h1 className="font-serif text-5xl">Your bag</h1>
-      <Bag />
-    </SiteShell>
-  );
+export default function Page() {
+  return <PageShell title="Your bag"><ListView list="cart" /></PageShell>;
 }

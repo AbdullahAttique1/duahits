@@ -1,15 +1,6 @@
-import type { Metadata } from "next";
-import FindOrder from "@/components/FindOrder";
-import SiteShell from "@/components/SiteShell";
+import PageShell from "@/components/PageShell";
+import Link from "next/link";
 
-export const metadata: Metadata = { title: "Track your order | Dua Fits" };
-
-export default function AccountPage() {
-  return (
-    <SiteShell>
-      <h1 className="font-serif text-5xl">Track your order</h1>
-      <p className="mt-3 text-sm">No account needed: enter your order code and mobile number.</p>
-      <FindOrder />
-    </SiteShell>
-  );
+export default function Page() {
+  return <PageShell title="Account"><p>Sign-in is not open yet. You can still use your <Link href="/cart" className="underline">bag</Link> and <Link href="/wishlist" className="underline">wishlist</Link> on this device.</p></PageShell>;
 }

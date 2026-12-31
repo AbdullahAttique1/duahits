@@ -1,10 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
+import { photoHref } from "@/lib/photo-links";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { lookbook } from "@/lib/lookbook";
+import { productHref } from "@/lib/slug";
 import { ArrowUpRight } from "./icons";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -56,6 +59,7 @@ export default function NewLook() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img data-photo src={lookbook.image} alt="Model wearing a formal outfit" loading="lazy"
             className="h-full w-full object-cover" />
+          <Link href={photoHref(lookbook.image)} aria-label="View this outfit" className="absolute inset-0" />
           {lookbook.items.map((it, i) => (
             <button key={it.name} type="button" data-pin onClick={() => setActive(i)}
               aria-pressed={i === active} aria-label={`Show ${it.name}`}
@@ -69,15 +73,17 @@ export default function NewLook() {
 
         <div data-card aria-live="polite" className="lg:self-end lg:pb-12">
           <div className="flex items-center gap-4 bg-ivory p-3 shadow-lg shadow-ink/10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={item.image} data-pick src={item.image} alt="" className="h-24 w-20 shrink-0 object-cover" />
+            <Link key={item.name} href={productHref(item.name)} aria-label={item.name} className="shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img data-pick src={item.image} alt="" className="h-24 w-20 object-cover" />
+            </Link>
             <div className="min-w-0">
-              <h3 data-pick className="font-serif text-xl leading-tight">{item.name}</h3>
+              <h3 data-pick className="font-serif text-xl leading-tight"><Link href={productHref(item.name)}>{item.name}</Link></h3>
               <p data-pick className="mt-1 text-sm font-semibold">Rs {price.format(item.price)}</p>
-              <a data-pick href={`/shop?category=${item.category}`}
+              <Link data-pick href={productHref(item.name)}
                 className="mt-2 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-widest">
                 Shop now <ArrowUpRight />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -8,8 +8,8 @@ import { placeholder, portraits } from "./placeholder-images";
 export const lookbook = {
   image: portraits.suits,
   items: [
-    { name: "White Formal Shirt", category: "shirts", price: 3200, image: placeholder.shirt, x: 52, y: 32 },
-    { name: "Ivory Wedding Suit", category: "suits", price: 24000, image: placeholder.suit, x: 36, y: 50 },
-    { name: "Leather Dress Belt", category: "belts", price: 1800, image: placeholder.belt, x: 55, y: 55 },
+    { name: "White Formal Shirt", price: 3200, image: placeholder.shirt, x: 52, y: 32 },
+    { name: "Ivory Wedding Suit", price: 24000, image: placeholder.suit, x: 36, y: 50 },
+    { name: "Slim Fit Dress Trousers", price: 4500, image: placeholder.knit, x: 55, y: 76 },
   ],
 };

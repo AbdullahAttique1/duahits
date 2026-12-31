@@ -4,26 +4,26 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { useBag } from "@/lib/store";
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+import { useList } from "@/lib/store";
 
 gsap.registerPlugin(useGSAP);
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
+  { label: "Shop", href: "/#shop" },
   { label: "Your Colours", href: "/#color-match" },
-  { label: "Belts", href: "/shop?category=belts" },
-  { label: "Blazers", href: "/shop?category=blazers" },
+  { label: "Belts", href: "/shop?c=Belts" },
+  { label: "Blazers", href: "/shop?c=Blazers" },
   { label: "About", href: "/#about" },
 ];
 
 export default function Header() {
   const root = useRef<HTMLElement>(null);
-  const count = useBag().reduce((sum, item) => sum + item.qty, 0);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [stuck, setStuck] = useState(false);
+  const count = useList("cart").reduce((n, i) => n + i.qty, 0);
 
   // Pin the bar once the announcement is scrolled past; hide on the way down.
   useEffect(() => {
@@ -42,8 +42,15 @@ export default function Header() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onOutside = (e: PointerEvent) => {
+      if (!root.current?.querySelector("[data-bar]")?.contains(e.target as Node)) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onOutside);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onOutside);
+    };
   }, [open]);
 
   useGSAP(() => {
@@ -72,8 +79,8 @@ export default function Header() {
               aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}>
               {open ? <CloseIcon /> : <MenuIcon />}
             </button>
-            <Link href="/" className="font-serif text-2xl font-semibold uppercase tracking-[0.18em] whitespace-nowrap">
-              Dua Fits
+            <Link href="/" className="font-serif text-lg sm:text-2xl font-semibold uppercase tracking-[0.08em] sm:tracking-[0.18em] whitespace-nowrap">
+              DuaFits
             </Link>
           </div>
 
@@ -87,21 +94,16 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-5">
-            <Link href="/shop" data-nav aria-label="Search"><SearchIcon /></Link>
-            <Link href="/wishlist" data-nav aria-label="Wishlist" className="hidden sm:block"><HeartIcon /></Link>
-            <Link href="/account" data-nav aria-label="Track your order" className="hidden sm:block"><UserIcon /></Link>
-            <Link href="/cart" data-nav aria-label={`Shopping bag, ${count} items`} className="relative">
-              <BagIcon />
-              {count > 0 && (
-                <span className="absolute -top-2 -right-2 grid min-w-4 place-items-center rounded-full bg-ink px-1 text-[0.6rem] text-ivory">{count}</span>
-              )}
-            </Link>
+            <Link data-nav href="/shop#search" aria-label={"Search"} className=""><SearchIcon /></Link>
+            <Link data-nav href="/wishlist" aria-label={"Wishlist"} className=""><HeartIcon /></Link>
+            <Link data-nav href="/account" aria-label={"Account"} className="hidden sm:block"><UserIcon /></Link>
+            <Link data-nav href="/cart" aria-label={`Shopping bag, ${count} items`} className="relative"><BagIcon />{count > 0 && <span className="absolute -top-2 -right-2 rounded-full bg-ink px-1.5 text-[0.6rem] text-ivory">{count}</span>}</Link>
           </div>
         </div>
 
         {open && (
           <nav id="mobile-menu" data-menu aria-label="Mobile" className="flex flex-col px-6 pb-5 lg:hidden">
-            {[...links, { label: "Wishlist", href: "/wishlist" }, { label: "Track order", href: "/account" }].map((link) => (
+            {links.map((link) => (
               <Link key={link.label} href={link.href} onClick={() => setOpen(false)}
                 className="border-t border-ink/10 py-3 font-serif text-2xl">
                 {link.label}

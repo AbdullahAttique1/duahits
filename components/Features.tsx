@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { photoHref } from "@/lib/photo-links";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -70,8 +72,10 @@ export default function Features() {
 
           <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden bg-charcoal">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img data-photo src={portraits.evening} alt="Model in a formal outfit" loading="lazy"
+            <Link href={photoHref(portraits.evening)} className="absolute inset-0 block">
+              <img data-photo src={portraits.evening} alt="Model in a formal outfit" loading="lazy"
               className="absolute -top-[8%] h-[116%] w-full object-cover" />
+            </Link>
             {features.map((f, i) => (
               <button key={f.title} type="button" data-pin onClick={() => setActive(i)}
                 aria-pressed={i === active} aria-label={`Show ${f.title}`}

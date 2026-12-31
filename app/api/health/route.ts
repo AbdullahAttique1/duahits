@@ -1,14 +1,19 @@
 import { connection } from "next/server";
-import { getSql } from "@/lib/db";
+import { ensureSchema } from "@/lib/db";
 
-/** GET /api/health: confirms the app can reach the Neon database. */
+/** GET /api/health: shows what is set up and what is missing. */
 export async function GET() {
-  await connection(); // check at request time, not at build
+  await connection();
+  const status = {
+    databaseUrlSet: !!process.env.DATABASE_URL,
+    database: "unavailable",
+    adminPasswordSet: (process.env.ADMIN_PASSWORD?.length ?? 0) >= 12,
+  };
   try {
-    await getSql()`SELECT 1`;
-    return Response.json({ database: "connected" });
+    await ensureSchema();
+    status.database = "connected";
   } catch (error) {
     console.error(error);
-    return Response.json({ database: "unavailable" }, { status: 503 });
   }
+  return Response.json(status, { status: status.database === "connected" ? 200 : 503 });
 }

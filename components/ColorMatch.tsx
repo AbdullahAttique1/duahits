@@ -6,20 +6,15 @@ import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { productHref } from "@/lib/slug";
 import { tones, type ToneId } from "@/lib/color-tone";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type Tagged = { slug: string; name: string; src: string; tones: string[] };
-
-export default function ColorMatch({ products = [] }: { products?: Tagged[] }) {
+export default function ColorMatch() {
   const root = useRef<HTMLElement>(null);
   const [toneId, setToneId] = useState<ToneId | null>(null);
   const tone = tones.find((t) => t.id === toneId);
-  // Your own tagged products come first, then the style photos: ten at most.
-  const suits: { name: string; src: string; slug?: string }[] = tone
-    ? [...products.filter((p) => p.tones.includes(tone.id)), ...tone.suits].slice(0, 10)
-    : [];
 
   useGSAP(() => {
     if (!toneId) return;
@@ -53,22 +48,17 @@ export default function ColorMatch({ products = [] }: { products?: Tagged[] }) {
               <h3 className="mt-12 font-serif text-3xl">Suits for {tone.name.toLowerCase()} skin</h3>
               <p className="mt-2 text-sm text-charcoal/80">{tone.advice}</p>
               <ul className="mt-6 flex flex-wrap justify-center gap-3 sm:gap-4">
-                {suits.map((suit) => {
-                  const card = (
-                    <>
-                      <span className="relative block aspect-[3/4] overflow-hidden bg-ink/10">
-                        <Image src={suit.src} alt={suit.name} fill unoptimized referrerPolicy="no-referrer"
-                          sizes="(max-width: 640px) 50vw, 330px" className="object-cover object-top" />
-                      </span>
-                      <span className="mt-2 block font-serif text-lg sm:text-xl">{suit.name}</span>
-                    </>
-                  );
-                  return (
-                    <li key={suit.src} data-result className="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)]">
-                      {suit.slug ? <Link href={`/product/${suit.slug}`} className="block">{card}</Link> : card}
-                    </li>
-                  );
-                })}
+                {tone.suits.map((suit) => (
+                  <li key={suit.src} data-result className="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.667rem)]">
+                    <Link href={productHref(suit.name)} className="block">
+                    <span className="relative block aspect-[3/4] overflow-hidden bg-ink/10">
+                      <Image src={suit.src} alt={suit.name} fill unoptimized={suit.src.startsWith("https")} referrerPolicy="no-referrer"
+                        sizes="(max-width: 640px) 50vw, 330px" className="object-cover object-top" />
+                    </span>
+                    <span className="mt-2 block font-serif text-lg sm:text-xl">{suit.name}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
               <p className="mt-6 text-xs text-charcoal/70">
                 A style guide, not a rule. Wear what you like.
