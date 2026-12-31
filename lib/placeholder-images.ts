@@ -9,8 +9,7 @@ export const placeholder = {
   coat: `${CDN}/BrownPlaidTieFashionPortrait.png?v=1796661267&width=900`,
   party: `${CDN}/Branded-FreeBlackFormalwearArrangement.png?v=1797329581&width=900`,
   wedding: `${CDN}/MonochromeGurkhaTailoringEditorial-3.png?v=1796915209&width=900`,
-  // Free to use under the Unsplash License.
-  belt: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?fm=jpg&q=75&w=900&auto=format&fit=crop",
+  belt: "https://kaamil.com.pk/cdn/shop/files/05_brown_accessories_flatlay.png?v=1794308882&width=900",
 };
 
 export const portraits = {

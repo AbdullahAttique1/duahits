@@ -9,7 +9,7 @@ FROM (VALUES
   ('suits',    'sample-charcoal-suit',    'Charcoal Two-Piece Suit',  18500, 'SophisticatedPinstripeStudioPortrait.png?v=1790868107'),
   ('shirts',   'sample-white-shirt',      'White Formal Shirt',        3200, 'SkyBluePinstripes_NavyPleats.png?v=1794309757'),
   ('blazers',  'sample-evening-blazer',   'Black Evening Blazer',     11500, 'Branded-FreeBlackFormalwearArrangement.png?v=1797329581'),
-  ('belts',    'sample-brown-belt',       'Brown Leather Belt',        1800, 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=900&q=75&auto=format'),
+  ('belts',    'sample-brown-belt',       'Brown Leather Belt',        1800, 'https://kaamil.com.pk/cdn/shop/files/05_brown_accessories_flatlay.png?v=1794308882&width=900'),
   ('suits',    'sample-wedding-suit',     'Ivory Wedding Suit',       24000, 'MonochromeGurkhaTailoringEditorial-3.png?v=1796915209'),
   ('blazers',  'sample-overcoat-blazer',  'Camel Overcoat Blazer',    14500, 'BrownPlaidTieFashionPortrait.png?v=1796661267')
 ) AS v(category, slug, name, price, file)
