@@ -6,7 +6,7 @@ DELETE FROM products WHERE slug = 'sample-dress-trousers';
 INSERT INTO products (category_id, slug, name, price_pkr, image_url, is_new)
 SELECT c.id, v.slug, v.name, v.price, v.file, TRUE
 FROM (VALUES
-  ('suits',    'sample-charcoal-suit',    'Charcoal Three-Piece Suit',  18500, '/images/hero-office.jpg'),
+  ('shirts',   'sample-shirt-trousers',   'Cream Shirt and Olive Trousers', 7700, 'https://kaamil.com.pk/cdn/shop/files/SophisticatedOliveTrousersEditorialPortrait.png?v=1796748479&width=900'),
   ('shirts',   'sample-white-shirt',      'White Formal Shirt',        3200, 'https://kaamil.com.pk/cdn/shop/files/timeless_business_casual_look.png?v=1796998183&width=900'),
   ('blazers',  'sample-evening-blazer',   'Charcoal Blazer',     11500, '/images/hero-office.jpg'),
   ('belts',    'sample-brown-belt',       'Brown Leather Belt',        1800, 'https://images.pexels.com/photos/31367058/pexels-photo-31367058.jpeg?auto=compress&cs=tinysrgb&w=800'),

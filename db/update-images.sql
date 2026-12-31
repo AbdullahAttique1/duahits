@@ -1,5 +1,6 @@
 -- Run once in Neon if you loaded the sample products before: fixes their photos and names.
-UPDATE products SET image_url = '/images/hero-office.jpg', name = 'Charcoal Three-Piece Suit' WHERE slug = 'sample-charcoal-suit';
+-- The jacket suit is removed while blazers are coming soon.
+DELETE FROM products WHERE slug = 'sample-charcoal-suit';
 UPDATE products SET image_url = 'https://kaamil.com.pk/cdn/shop/files/timeless_business_casual_look.png?v=1796998183&width=900' WHERE slug = 'sample-white-shirt';
 UPDATE products SET image_url = '/images/hero-office.jpg', name = 'Charcoal Blazer' WHERE slug = 'sample-evening-blazer';
 UPDATE products SET image_url = 'https://images.pexels.com/photos/31367058/pexels-photo-31367058.jpeg?auto=compress&cs=tinysrgb&w=800' WHERE slug = 'sample-brown-belt';
