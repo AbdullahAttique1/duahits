@@ -20,12 +20,12 @@ export type Product = {
 
 /** Shown until the database is connected and seeded. Names and prices are made up. */
 const sampleProducts: Product[] = [
-  { id: 201, name: "Charcoal Two-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
+  { id: 201, name: "Charcoal Three-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
   { id: 202, name: "White Formal Shirt", category: "Shirts", price: 3200, image: placeholder.shirt },
-  { id: 203, name: "Black Evening Blazer", category: "Blazers", price: 11500, image: placeholder.party },
+  { id: 203, name: "Charcoal Blazer", category: "Blazers", price: 11500, image: "/images/hero-office.jpg" },
   { id: 204, name: "Brown Leather Belt", category: "Belts", price: 1800, image: placeholder.belt },
-  { id: 205, name: "Ivory Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
-  { id: 206, name: "Camel Overcoat Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
+  { id: 205, name: "Navy Wedding Suit", category: "Suits", price: 24000, image: placeholder.wedding },
+  { id: 206, name: "Navy Blazer", category: "Blazers", price: 14500, image: placeholder.coat },
 ];
 
 /** Items shown in other home page sections, so each one has a product page. Sample prices. */

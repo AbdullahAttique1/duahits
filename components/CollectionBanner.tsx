@@ -8,7 +8,7 @@ import { wide } from "@/lib/placeholder-images";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const title = ["Find", "your", "next", "suit"];
+const title = ["Find", "your", "next", "look"];
 const button = "px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors";
 
 export default function CollectionBanner() {

@@ -50,7 +50,7 @@ export default function FeaturedProduct() {
   return (
     <section ref={root} id="featured" aria-labelledby="featured-title" className="scroll-mt-24 px-4 py-20 sm:px-6 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
-        <div className="grid grid-cols-2 gap-2">
+        <div className="mx-auto grid w-full max-w-xl gap-2">
           {product.photos.map((photo) => (
             <div key={photo.src} data-shot className="aspect-[3/4] overflow-hidden bg-charcoal">
               <Link href={productHref(product.name)} className="block h-full w-full">
