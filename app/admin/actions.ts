@@ -17,40 +17,47 @@ export async function logout() {
   redirect("/admin");
 }
 
+async function uploadImage(file: FormDataEntryValue | null, back: string) {
+  if (!(file instanceof File) || !file.size) return "";
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 4 * 1024 * 1024) redirect(`${back}?m=file`);
+  const result = await new UTApi().uploadFiles(file).catch((error) => { console.error(error); return null; });
+  if (!result?.data) redirect(`${back}?m=upload`);
+  return result.data.ufsUrl;
+}
+
 export async function addProduct(form: FormData) {
   if (!(await isAdmin())) redirect("/admin");
   const text = (key: string) => String(form.get(key) ?? "").trim();
   let image = text("image");
   const file = form.get("file");
   const name = text("name"), price = Number(text("price"));
-  if (!name || !Number.isInteger(price) || price <= 0) redirect("/admin?m=invalid");
-  if (file instanceof File && file.size > 0) {
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 4 * 1024 * 1024) redirect("/admin?m=file");
-    const result = await new UTApi().uploadFiles(file).catch((error) => { console.error(error); return null; });
-    if (!result?.data) redirect("/admin?m=upload");
-    image = result.data.ufsUrl;
-  }
-  if (!image.startsWith("https://")) redirect("/admin?m=invalid");
+  if (!name || !Number.isInteger(price) || price <= 0) redirect("/admin/products/new?m=invalid");
+  image = (await uploadImage(file, "/admin/products/new")) || image;
+  if (!image.startsWith("https://")) redirect("/admin/products/new?m=invalid");
   const slug = `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
   await ensureSchema();
   await getSql()`
     INSERT INTO products (category_id, slug, name, price_pkr, image_url, is_new)
     VALUES (${Number(text("category"))}, ${slug}, ${name}, ${price}, ${image}, TRUE)`;
-  redirect("/admin?m=added");
+  redirect("/admin/products?m=added");
 }
 
-export async function updatePrice(form: FormData) {
+export async function updateProduct(form: FormData) {
   if (!(await isAdmin())) redirect("/admin");
-  const price = Number(form.get("price"));
-  if (!Number.isInteger(price) || price <= 0) redirect("/admin?m=invalid");
-  await getSql()`UPDATE products SET price_pkr = ${price} WHERE id = ${Number(form.get("id"))}`;
-  redirect("/admin?m=saved");
+  const name = String(form.get("name") ?? "").trim(), price = Number(form.get("price"));
+  if (!name || !Number.isInteger(price) || price <= 0) redirect("/admin/products?m=invalid");
+  const image = await uploadImage(form.get("file"), "/admin/products");
+  await getSql()`
+    UPDATE products SET name = ${name}, price_pkr = ${price}, category_id = ${Number(form.get("category"))},
+      image_url = COALESCE(NULLIF(${image}, ''), image_url)
+    WHERE id = ${Number(form.get("id"))}`;
+  redirect("/admin/products?m=saved");
 }
 
 export async function deleteProduct(form: FormData) {
   if (!(await isAdmin())) redirect("/admin");
   await getSql()`DELETE FROM products WHERE id = ${Number(form.get("id"))}`;
-  redirect("/admin?m=deleted");
+  redirect("/admin/products?m=deleted");
 }
 
 export async function setStatus(form: FormData) {
@@ -58,5 +65,5 @@ export async function setStatus(form: FormData) {
   const status = String(form.get("status"));
   if (!["new", "confirmed", "shipped", "delivered", "cancelled"].includes(status)) redirect("/admin");
   await getSql()`UPDATE orders SET status = ${status} WHERE id = ${Number(form.get("id"))}`;
-  redirect("/admin?m=saved");
+  redirect("/admin/orders?m=saved");
 }
