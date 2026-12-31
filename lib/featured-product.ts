@@ -1,16 +1,12 @@
-import { placeholder } from "./placeholder-images";
-
-/** Sample product. Replace the name, price, text, options and photos with real ones. */
+/** Sample product. Replace the name, price, text, options and photo with real ones. */
 export const featuredProduct = {
-  name: "Charcoal Three-Piece Suit",
-  price: 18500,
-  text: "A clean, tailored three-piece for offices, weddings and dinners.",
-  points: ["Notch lapel jacket", "Matching flat-front trousers", "Matching waistcoat"],
-  colours: [
-    { name: "Charcoal", hex: "#36373a" },
-  ],
-  sizes: ["36", "38", "40", "42", "44", "46"],
+  name: "Cream Shirt and Olive Trousers",
+  price: 7700,
+  text: "A formal shirt and trousers for offices and dinners.",
+  points: ["Cream button-up shirt", "Olive formal trousers"],
+  colours: [{ name: "Cream and olive", hex: "#5c5436" }],
+  sizes: ["S", "M", "L", "XL"],
   photos: [
-    { src: placeholder.suit, alt: "Charcoal three-piece suit", focus: "50% 20%" },
+    { src: "https://kaamil.com.pk/cdn/shop/files/SophisticatedOliveTrousersEditorialPortrait.png?v=1796748479&width=900", alt: "Cream formal shirt with olive trousers", focus: "50% 20%" },
   ],
 };

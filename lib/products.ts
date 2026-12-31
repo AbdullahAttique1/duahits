@@ -20,7 +20,7 @@ export type Product = {
 
 /** Shown until the database is connected and seeded. Names and prices are made up. */
 const sampleProducts: Product[] = [
-  { id: 201, name: "Charcoal Three-Piece Suit", category: "Suits", price: 18500, image: placeholder.suit },
+  { id: 201, name: featuredProduct.name, category: "Shirts", price: featuredProduct.price, image: featuredProduct.photos[0].src },
   { id: 202, name: "White Formal Shirt", category: "Shirts", price: 3200, image: placeholder.shirt },
   { id: 203, name: "Charcoal Blazer", category: "Blazers", price: 11500, image: "/images/hero-office.jpg" },
   { id: 204, name: "Brown Leather Belt", category: "Belts", price: 1800, image: placeholder.belt },
